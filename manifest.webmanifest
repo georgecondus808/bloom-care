@@ -1,0 +1,16 @@
+{
+  "name": "Bloom Care",
+  "short_name": "Bloom",
+  "description": "Private endometriosis, cycle and recovery tracker.",
+  "start_url": "./#today",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#183f3f",
+  "theme_color": "#183f3f",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
