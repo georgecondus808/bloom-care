@@ -1654,7 +1654,10 @@ V.addEventListener('submit',e=>{
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur==='today'&&!document.activeElement.matches('input,textarea'))vToday()});
 
 /* ---------- boot ---------- */
-if('serviceWorker' in navigator&&!framed&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if('serviceWorker' in navigator&&!framed&&location.protocol==='https:'){
+ const had=!!navigator.serviceWorker.controller;let reloaded=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{reg.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})}
 if(S.pin)showLock('unlock');
 route();
 }
