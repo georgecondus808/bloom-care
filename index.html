@@ -528,6 +528,62 @@ h2{font-weight:500;font-size:23px;letter-spacing:-.015em}
 .dc.ovd{box-shadow:inset 0 0 0 2px #e0843a}
 .dc.ovd.tod{box-shadow:inset 0 0 0 2.5px var(--sea),0 0 0 2px #e0843a}
 .bbt{width:100%;height:auto;display:block;color:var(--mut)}
+/* ---------- lock, history, patterns, body ---------- */
+.sheet{z-index:120}
+.lock{position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;color:#fff;
+ background:radial-gradient(120% 70% at 80% 0%,rgba(255,190,165,.28),transparent 60%),radial-gradient(90% 60% at 0% 100%,rgba(110,190,170,.3),transparent 60%),linear-gradient(165deg,var(--g1,#183f3f),var(--g2,#255a58) 55%,var(--g3,#3d7a72));
+ padding:env(safe-area-inset-top) 20px env(safe-area-inset-bottom)}
+.lock.on{display:flex;animation:lkin .55s cubic-bezier(.2,.8,.2,1) both}
+.lock.out{animation:lkout .5s cubic-bezier(.4,0,.2,1) both}
+@keyframes lkin{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+@keyframes lkout{to{opacity:0;transform:scale(1.06);filter:blur(6px)}}
+body.locked{overflow:hidden}
+.lk-in{width:100%;max-width:320px;text-align:center}
+.lk-bloom{width:74px;height:74px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);box-shadow:0 0 0 1px rgba(255,255,255,.2),0 0 40px rgba(255,210,170,.25)}
+.lk-bloom svg{width:46px;height:46px;animation:breathe 4.5s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.92) rotate(0)}50%{transform:scale(1.05) rotate(10deg)}}
+.lock h2{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:500;font-size:30px;margin:0;color:#fff}
+.lock p{margin:4px 0 0;opacity:.8;font-weight:600;min-height:1.5em}
+.lk-dots{display:flex;justify-content:center;gap:16px;margin:22px 0 26px}
+.lk-dots i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75);transition:background .2s,transform .25s cubic-bezier(.2,1.6,.4,1)}
+.lk-dots i.f{background:#fff;transform:scale(1.12)}
+.lk-dots.shake{animation:shake .5s cubic-bezier(.36,.07,.19,.97)}
+.lk-dots.shake i{box-shadow:inset 0 0 0 2px #ffb3bb}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.lk-pad{display:grid;grid-template-columns:repeat(3,72px);gap:16px 26px;justify-content:center}
+.lk-k{width:72px;height:72px;border-radius:50%;border:0;background:rgba(255,255,255,.13);color:#fff;font-size:28px;font-weight:500;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);transition:background .2s,transform .18s cubic-bezier(.2,1.4,.4,1)}
+.lk-k:active{background:rgba(255,255,255,.32);transform:scale(.92)}
+.lk-k[data-k=del]{background:transparent;box-shadow:none}
+.lk-forgot{margin-top:22px;background:none;border:0;color:#fff;opacity:.75;font-weight:700;font-size:14.5px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.lk-bloom svg,.lock.on,.lock.out{animation:none}}
+body.veil .main,body.veil .top{filter:blur(18px)}
+.cystats{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;color:var(--mut);font-weight:600;margin:2px 0 10px}
+.cystats b{color:var(--ink);font-size:16px}
+.rg{padding:2px 10px;border-radius:99px;background:var(--amberbg);color:var(--amber);font-weight:800;font-size:12.5px}.rg.ok{background:var(--seasoft);color:var(--sea)}
+.cyh{display:flex;flex-direction:column;gap:9px}
+.cyr{display:grid;grid-template-columns:3.6em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:13.5px;animation:rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--j)*70ms)}
+.cyd{color:var(--mut);font-weight:700}.cyl{text-align:right;font-weight:800}
+.cyt{position:relative;height:14px;border-radius:99px;background:var(--soft)}
+.cyt i{position:absolute;top:0;bottom:0;border-radius:99px;transform-origin:left;animation:grow .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--j)*70ms + .1s)}
+.cyp{left:0;background:linear-gradient(90deg,#f4a3aa,#e0606f);z-index:1}
+.cyrest{background:linear-gradient(90deg,#bfe5d6,#7cc3aa)}
+.cyrest.cur{background:repeating-linear-gradient(135deg,#bfe5d6 0 6px,#a5d8c5 6px 10px)}
+.cyo{position:absolute;top:-8px;transform:translateX(-50%);color:#e0843a;line-height:0;z-index:2}.cyo svg{width:12px;height:12px}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.phbars{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.phb{display:grid;grid-template-columns:6.2em minmax(0,1fr) 2.4em;gap:10px;align-items:center;font-size:13.5px;font-weight:700}
+.phb .tr{height:12px;border-radius:99px;background:var(--soft);overflow:hidden}
+.phb i{display:block;height:100%;border-radius:99px;transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--j)*90ms + .15s)}
+.phb em{font-style:normal;text-align:right}
+.pats .insight{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--j)*110ms + .4s)}
+@media(prefers-reduced-motion:reduce){.cyr,.cyt i,.phb i,.pats .insight{animation:none}}
+.glasses{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;max-width:330px}
+.gl{width:100%;height:40px;border:0;background:none;padding:0;cursor:pointer}
+.gl svg{width:100%;height:100%}
+.gl .gg{fill:color-mix(in srgb,#7fc3dc 10%,var(--card));stroke:#7fc3dc;stroke-width:1.4}
+.gl .gw{fill:#7fc3dc;opacity:0;transform-origin:50% 100%;transform:scaleY(.2);transition:opacity .3s,transform .45s cubic-bezier(.2,1.3,.4,1)}
+.gl.on .gw{opacity:.9;transform:none}
+.dots .sx{background:#c76b98}.dots .pt2{background:#7d8fc9}
 </style>
 </head>
 <body>
@@ -633,6 +689,7 @@ const recDay=()=>P().surgery?diff(P().surgery,today()):null;
 const toF=v=>v==null||v===''||isNaN(+v)?null:(+v<45?+v*9/5+32:+v);
 const CMV=[['dry','Dry','none'],['sticky','Sticky','thick, pasty'],['creamy','Creamy','lotion-like'],['watery','Watery','wet, thin'],['eggwhite','Egg white','clear, stretchy']];
 const LHV=[['neg','Negative'],['high','High'],['peak','Peak / positive']];
+const SEXV=[['prot','Protected'],['unprot','Unprotected']],PTV=[['neg','Negative'],['faint','Faint line'],['pos','Positive']];
 const OVS=['One-sided twinge','Breast tenderness','Higher sex drive','Bloating','Spotting mid-cycle'];
 function ovSigns(a,b){
  let lh=null,peak=null,n=0;const temps=[];
@@ -747,6 +804,7 @@ const IC={
  sleep:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
  loc:'<circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/>',
  bone:'<path d="M7 17l10-10M5.5 15.5a2 2 0 1 0 3 3M15.5 5.5a2 2 0 1 1 3 3M8.5 18.5a2 2 0 1 1-3-3M18.5 8.5a2 2 0 1 0-3-3"/>',
+ body:'<path d="M12 20s-6.5-4-6.5-9a3.6 3.6 0 0 1 6.5-2.2A3.6 3.6 0 0 1 18.5 11c0 5-6.5 9-6.5 9z"/><path d="M9.5 12.5h5"/>',
  ov:'<circle cx="12" cy="12" r="3.6"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/>',
  note:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'};
 const ric=k=>`<span class="ric"><svg viewBox="0 0 24 24">${IC[k]}</svg></span>`;
@@ -847,7 +905,7 @@ function vToday(){
 
  <section class="card"><div class="chd"><h2>Next appointment</h2></div>${nextAp?`<p style="font-weight:800;font-size:17px">${esc(nextAp.who||'Appointment')}</p><p class="mut">${fmtL(nextAp.date)}${nextAp.time?' · '+t12(nextAp.time):''}${nextAp.where?' · '+esc(nextAp.where):''}</p>`:'<p class="mut">Nothing booked yet.</p>'}<button class="linkbtn" data-go="notes" data-tab="appts">${nextAp?'All appointments':'Add an appointment'}</button></section>
  <section class="card" style="display:flex;align-items:center;gap:14px"><span class="fic" style="background:var(--soft);margin:0">${food('salmon')}</span><div style="flex:1"><h2 style="font-size:19px">What to eat</h2><p class="small mut">Foods for healing, bones and less bloating</p></div><button class="btn sec2" data-go="care" data-ctab2="food">See</button></section>
- <p class="note" style="text-align:center">Bloom helps you track and remember. It doesn’t replace your doctor.<br>In an emergency, call 911.</p>`;
+ <p class="note" style="text-align:center">Bloom helps you track and remember. It doesn’t replace your doctor, and it isn’t birth control.<br>In an emergency, call 911.</p>`;
 }
 function quick(d){
  const pain=d.pain,fl=['none','spot','light','medium','heavy'],fll=['None','Spotting','Light','Medium','Heavy'];
@@ -879,6 +937,11 @@ function details(d){
   <div class="grp">Waking temperature</div><div class="bbtin"><input type="number" id="bbt" step="0.01" min="34" max="105" inputmode="decimal" placeholder="97.60" value="${esc(d.bbt??'')}" aria-label="Waking temperature"><span class="small mut">°F (or °C)</span></div>
   <div class="grp">Other signs</div>${chipset(OVS,'ovs')}
   <p class="note">Take your temperature before getting out of bed, at about the same time each morning.</p>`,'ov')}
+ ${row('body','Intimacy, tests and body',(()=>{const a=[d.sex?'Sex':'',d.preg?'Test '+PTV.find(x=>x[0]===d.preg)[1].toLowerCase():'',d.water?d.water+' glasses':'',d.wt?d.wt+' lb':''].filter(Boolean);return a.length?`<span class="has">${esc(a.join(', '))}</span>`:'<span>Sex, pregnancy test, water, weight</span>'})(),
+  `<div class="grp">Sex</div><div class="chips">${SEXV.map(([v,l])=>`<button class="chip ${d.sex===v?'on':''}" data-ov="sex" data-v="${v}" aria-pressed="${d.sex===v}">${l}</button>`).join('')}</div>
+  <div class="grp">Pregnancy test</div><div class="chips">${PTV.map(([v,l])=>`<button class="chip ${d.preg===v?'on':''}" data-ov="preg" data-v="${v}" aria-pressed="${d.preg===v}">${l}</button>`).join('')}</div>
+  <div class="grp">Water <span style="font-weight:600">· ${d.water||0} of 8 glasses</span></div><div class="glasses">${[1,2,3,4,5,6,7,8].map(n=>`<button class="gl ${(d.water||0)>=n?'on':''}" data-water="${n}" aria-label="${n} glasses"><svg viewBox="0 0 24 24"><path d="M5 3h14l-1.6 17a1.5 1.5 0 0 1-1.5 1.4H8.1a1.5 1.5 0 0 1-1.5-1.4z" class="gg"/><path d="M6.3 9h11.4l-1.1 11.1a.8.8 0 0 1-.8.7H8.2a.8.8 0 0 1-.8-.7z" class="gw"/></svg></button>`).join('')}</div>
+  <div class="grp">Weight</div><div class="bbtin"><input type="number" id="wt" step="0.1" min="50" max="600" inputmode="decimal" placeholder="lb" value="${esc(d.wt??'')}" aria-label="Weight in pounds"><span class="small mut">lb</span></div>`,'body')}
  ${row('fx','Myfembree side effects',sumL(d.fx),chipset(FX,'fx'),'fx')}
  ${row('trig','Possible triggers',sumL(d.trig),chipset(TRIG,'trig'),'trig')}
  ${row('bone','Bone health habits',sumL(d.bone),chipset(BONE,'bone'),'bone')}
@@ -907,7 +970,7 @@ function vCal(){
   const fz=!fl&&!c.pred.has(k)?fertLvl(O,k):0,od=isOvDay(O,k);
   const cls=['dc',d.getMonth()!==m?'out':'',fl?'f'+fl:'',c.pred.has(k)?'pred':'',fz?'fz'+fz:'',od?'ovd':'',k===t?'tod':'',k===calSel?'sel':''].join(' ');
   const hasAp=S.appts.some(a=>a.date===k);
-  cells.push(`<button class="${cls}" data-day="${k}" aria-label="${fmtL(k)}${fl?', '+FLOW[fl][1]+' bleeding':''}${c.pred.has(k)?', predicted period':''}${od?', ovulation':fz?', fertile window, estimated':''}"><span>${d.getDate()}</span>${od?'<em class="ovs">'+SPARK+'</em>':''}<span class="dots">${dd.mf?'<i class="p"></i>':''}${dd.pain>=7?'<i class="pn"></i>':''}${hasAp?'<i class="a"></i>':''}</span></button>`)}
+  cells.push(`<button class="${cls}" data-day="${k}" aria-label="${fmtL(k)}${fl?', '+FLOW[fl][1]+' bleeding':''}${c.pred.has(k)?', predicted period':''}${od?', ovulation':fz?', fertile window, estimated':''}"><span>${d.getDate()}</span>${od?'<em class="ovs">'+SPARK+'</em>':''}<span class="dots">${dd.mf?'<i class="p"></i>':''}${dd.pain>=7?'<i class="pn"></i>':''}${dd.sex?'<i class="sx"></i>':''}${dd.preg?'<i class="pt2"></i>':''}${hasAp?'<i class="a"></i>':''}</span></button>`)}
  const hist=c.starts.slice(-6).reverse().map((s,i,arr)=>{const idx=c.starts.indexOf(s),nx=c.starts[idx+1];return `<div class="bar"><span>${fmt(s,{month:'short',day:'numeric'})}</span><div class="tr"><i class="c" style="width:${Math.min(100,(c.lens[idx]/10)*100)}%"></i></div><em>${c.lens[idx]} d${nx?' · '+diff(s,nx)+' d cycle':''}</em></div>`}).join('');
  let nextTxt='Log a period to start predictions';
  if(c.next)nextTxt=c.late?`Expected ${fmt(c.next,{month:'short',day:'numeric'})} (${c.late} d late)`:fmt(c.next,{month:'short',day:'numeric'});
@@ -915,13 +978,13 @@ function vCal(){
  <section class="card">
   <div class="calhd"><button class="ib" data-act="cm-" aria-label="Previous month">${chev(-1)}</button><h2>${MON[m]} ${y}</h2><button class="ib" data-act="cm+" aria-label="Next month">${chev(1)}</button></div>
   <div class="wk">${DOW.map(x=>`<div class="dn">${x.slice(0,2)}</div>`).join('')}${cells.join('')}</div>
-  <div class="legend"><span><i style="background:var(--blush)"></i>Period</span><span><i style="background:var(--blushsoft)"></i>Spotting</span><span><i style="box-shadow:inset 0 0 0 2px var(--blush)"></i>Predicted</span>${O?'<span><i style="background:linear-gradient(160deg,#f9d3a6,#f0a75f)"></i>Fertile (est.)</span><span><em class="ovs" style="position:static">'+SPARK+'</em>Ovulation</span>':''}<span><i style="background:var(--sea);width:7px;height:7px"></i>Dose taken</span><span><i style="background:var(--blush);width:7px;height:7px"></i>Pain 7+</span><span><i style="background:var(--amber);width:7px;height:7px"></i>Appointment</span></div>
+  <div class="legend"><span><i style="background:var(--blush)"></i>Period</span><span><i style="background:var(--blushsoft)"></i>Spotting</span><span><i style="box-shadow:inset 0 0 0 2px var(--blush)"></i>Predicted</span>${O?'<span><i style="background:linear-gradient(160deg,#f9d3a6,#f0a75f)"></i>Fertile (est.)</span><span><em class="ovs" style="position:static">'+SPARK+'</em>Ovulation</span>':''}<span><i style="background:var(--sea);width:7px;height:7px"></i>Dose taken</span><span><i style="background:var(--blush);width:7px;height:7px"></i>Pain 7+</span><span><i style="background:var(--amber);width:7px;height:7px"></i>Appointment</span><span><i style="background:#c76b98;width:7px;height:7px"></i>Sex</span><span><i style="background:#7d8fc9;width:7px;height:7px"></i>Pregnancy test</span></div>
   ${calSel?dayPanel(calSel):'<p class="small mut" style="margin-top:12px">Tap a day to see it or mark bleeding.</p>'}
  </section>
  <section class="card"><h2>Your cycle</h2>
   <p class="small mut" style="margin-top:-6px">${c.pl} day periods on average${c.lens.length?'':' (your usual setting)'}.</p>  </div>
   ${P().hideOv?'':bbtChart()}
-  ${hist?`<h3 style="margin:16px 0 8px">Recent periods</h3><div class="bars">${hist}</div>`:''}
+  ${cycHist(c)}
   <p class="note">Myfembree often makes periods lighter or stops them, and surgery can shift the next one. Predictions, including ovulation and fertile days, get better after a few logged periods, so treat them as a guess. They aren’t birth control. If a period is missing and pregnancy is possible, take a test.</p>
  </section>`;
 }
@@ -937,6 +1000,10 @@ function dayPanel(k){
   ${d.lh?`<dt>LH test</dt><dd>${LHV.find(x=>x[0]===d.lh)[1]}</dd>`:''}
   ${d.cm?`<dt>Discharge</dt><dd>${CMV.find(x=>x[0]===d.cm)[1]}</dd>`:''}
   ${d.bbt?`<dt>Temp</dt><dd>${esc(d.bbt)}°</dd>`:''}
+  ${d.sex?`<dt>Sex</dt><dd>${SEXV.find(x=>x[0]===d.sex)[1]}</dd>`:''}
+  ${d.preg?`<dt>Preg. test</dt><dd>${PTV.find(x=>x[0]===d.preg)[1]}</dd>`:''}
+  ${d.water?`<dt>Water</dt><dd>${d.water} glasses</dd>`:''}
+  ${d.wt?`<dt>Weight</dt><dd>${esc(d.wt)} lb</dd>`:''}
   ${(d.ovs||[]).length?`<dt>Signs</dt><dd>${d.ovs.map(esc).join(', ')}</dd>`:''}
   ${d.mood?`<dt>Mood</dt><dd>${MOODS[d.mood-1]}</dd>`:''}
   ${d.sleep!=null?`<dt>Sleep</dt><dd>${d.sleep} h${d.sq?' · '+esc(d.sq):''}</dd>`:''}
@@ -982,7 +1049,8 @@ function vTrends(){
   <div class="stat"><b>${sleep==null?'–':r1(sleep)+' h'}</b><span>Average sleep</span></div>
   <div class="stat"><b>${mood==null?'–':MOODS[Math.round(mood)-1]}</b><span>Typical mood</span></div>
  </div><p class="small mut" style="margin-top:10px">${logged.length} of ${rng} days logged.</p></section>
- ${ins.length?`<section class="card"><h2>Patterns worth asking about</h2>${ins.map(o=>`<div class="insight">On days with <b>${esc(o.tg.toLowerCase())}</b>, pain averaged <b>${r1(o.a)}</b> vs <b>${r1(o.b)}</b> on other days.</div>`).join('')}<p class="note">These are simple averages, not proof of cause. Good things to bring up with the doctor.</p></section>`:''}
+ ${patternsHTML()}
+ ${ins.length?`<section class="card"><h2>Triggers worth asking about</h2>${ins.map(o=>`<div class="insight">On days with <b>${esc(o.tg.toLowerCase())}</b>, pain averaged <b>${r1(o.a)}</b> vs <b>${r1(o.b)}</b> on other days.</div>`).join('')}<p class="note">These are simple averages, not proof of cause. Good things to bring up with the doctor.</p></section>`:''}
  <section class="card"><h2>Top symptoms</h2>${rows(syms)}</section>
  <section class="card"><h2>Myfembree side effects</h2>${rows(fx,'t')}</section>
  <section class="card"><h2>Triggers noted</h2>${rows(trig.slice(0,8),'c')}</section>
@@ -1046,6 +1114,7 @@ function report(ym){
   const tc=ks.filter(k=>toF(dd(k).bbt)).length;if(tc)L.push(`Waking temperatures logged: ${tc} days.`);
   const ew=ks.filter(k=>dd(k).cm==='eggwhite').length;if(ew)L.push(`Egg-white discharge: ${ew} days.`);
   const os=cnt('ovs');if(os.length)L.push('Mid-cycle signs: '+os.map(([x,c])=>`${x} (${c} d)`).join(', '))}
+ const ptk=ks.filter(k=>dd(k).preg);if(ptk.length){L.push('');L.push('PREGNANCY TESTS');L.push(ptk.map(k=>fmt(k,{month:'short',day:'numeric'})+' '+PTV.find(x=>x[0]===dd(k).preg)[1].toLowerCase()).join(', '))}
  L.push('');L.push('MYFEMBREE');
  if(P().mfStart){const md=ks.filter(k=>k>=P().mfStart);const tk=md.filter(k=>dd(k).mf);L.push(`Started ${fmt(P().mfStart,{month:'short',day:'numeric',year:'numeric'})}. Taken ${tk.length} of ${md.length} days this month.`);const miss=md.filter(k=>!dd(k).mf&&k<today());if(miss.length)L.push('Not logged as taken: '+miss.map(k=>fmt(k,{month:'short',day:'numeric'})).join(', '))}else L.push('Start date not set.');
  const sec=(t,a)=>{L.push('');L.push(t);L.push(a.length?a.map(([x,c])=>`${x} (${c} d)`).join(', '):'None logged.')};
@@ -1123,6 +1192,8 @@ const NUDGES=[
  {id:'calcium',t:'A little calcium today',d:'Yogurt, milk or fortified milk all count.',ic:'yogurt',when:()=>!!P().mfStart},
  {id:'fert',t:()=>{const o=ovu(),t=today();return diff(t,o.fs)===1?'Your fertile window starts tomorrow':fertLvl(o,t)===3?'You’re in your most fertile days':'Your fertile window has started'},d:()=>ovu().onMF?'A rough estimate while on Myfembree. Not birth control.':'An estimate, not birth control. A test or discharge log sharpens it.',ic:'ovu',when:()=>{if(P().hideOv)return false;const o=ovu(),t=today();return !!o&&!o.stale&&o.src==='est'&&(diff(t,o.fs)===1||(t>=o.fs&&t<=o.day))}},
  {id:'lhtest',t:'Ovulation test time',d:'Test once or twice today, then log the result.',ic:'ovu',when:()=>{if(P().hideOv)return false;const o=ovu(),t=today();return !!o&&!o.stale&&o.src==='est'&&t>=addD(o.day,-5)&&t<=o.day&&!day(t).lh&&Object.values(S.days).some(x=>x.lh)}},
+ {id:'ptest',t:'Your period is a few days late',d:()=>'If pregnancy is possible, a home test is a good idea'+(P().mfStart?'. Myfembree can also make periods lighter or stop them.':'.'),ic:'heart',when:()=>{const c=cycles(),t=today();if(c.late<3)return false;for(let i=0;i<4;i++)if(day(addD(t,-i)).preg)return false;return true}},
+ {id:'water2',t:()=>`Water so far: ${day(today()).water||0} of 8`,d:'Tap a glass in today’s details when you have one.',ic:'water',when:()=>{const w=day(today()).water;return w>0&&w<8}},
  {id:'checkin',t:'How are you feeling?',d:'Just pain, bleeding and mood. Ten seconds.',ic:'heart',when:()=>{const d=day(today());return d.pain==null&&!d.mood}}];
 let nIdx=0;
 function nudgeHTML(){
@@ -1350,6 +1421,9 @@ function vSetup(){
  <section class="card"><h2>Daily reminder</h2><p>iPhone web apps can’t ring an alarm on their own, so this adds a repeating ${t12(p.remindAt)} event with an alert to her Calendar app. Tap it, then tap Add to Calendar.</p>
   <div class="btns"><button class="btn" data-act="ics">Add reminder to Calendar</button></div>
   <p class="note">Changed the time? Delete the old Calendar event, then add a new one.</p></section>
+ <section class="card"><h2>Passcode lock</h2><p>Keep Bloom private with a 4-digit passcode. It asks for it when you open the app, or come back after a minute away.</p>
+  <div class="btns">${S.pin?'<button class="btn sec2" data-act="pinchange">Change passcode</button><button class="btn sec2" data-act="pinoff">Turn off</button>':'<button class="btn" data-act="pinon">Turn on passcode</button>'}</div>
+  <p class="note">The passcode keeps other people using the phone out of Bloom. If you forget it, the only way back in is to erase and restore from a backup, so save one now and then.</p></section>
  <section class="card"><h2>Privacy and backup</h2>
   <p>Everything is saved only on this phone. Nothing is sent anywhere. Deleting the app from the home screen, or clearing Safari data, erases it, so make a backup now and then.</p>
   <div class="btns"><button class="btn" data-act="bshare">Save backup file</button><button class="btn sec2" data-act="bcopy">Copy backup</button><button class="btn sec2" data-act="csv">Export spreadsheet</button></div>
@@ -1358,6 +1432,7 @@ function vSetup(){
   <hr class="hr"><button class="btn danger" data-act="wipe">Erase all data</button>
   ${store?'':'<p class="note" style="color:var(--red)">This browser is blocking storage, so entries will be lost when the page closes.</p>'}
  </section>
+ <section class="card"><h2>About Bloom</h2><p class="small mut">Bloom is a personal tracking tool, not a medical device. Period, ovulation and fertile-window dates are estimates from what you log, and they can be wrong, especially after surgery or on medicines like Myfembree. Don’t use Bloom to prevent or plan pregnancy. It doesn’t diagnose or treat anything and doesn’t replace advice from your doctor. In an emergency, call 911.</p></section>
  <section class="card"><h2>Put it on the home screen</h2><ol class="facts"><li>Open this page in Safari.</li><li>Tap the Share button.</li><li>Tap Add to Home Screen, then Add.</li></ol><p class="note">It then opens full screen like an app and works without internet.</p></section>`;
 }
 
@@ -1410,6 +1485,69 @@ function ask(msg,yes,cb){
  $('#sheet').classList.add('open');$('#sy').onclick=()=>{$('#sheet').classList.remove('open');cb()};$('#sn').onclick=()=>$('#sheet').classList.remove('open');
 }
 
+/* ---------- cycle history and patterns ---------- */
+function cdOf(k,c){let s=null;for(const x of c.starts){if(x<=k)s=x;else break}if(!s)return null;const d=diff(s,k)+1;return d<=60?d:null}
+function phaseAt(cd,c,L){const ov=Math.max(c.pl+3,c.cl-L-1)+1;return cd<=c.pl?'p':cd<ov-1?'f':cd<=ov+1?'o':'l'}
+const PHN={p:['Period','#e0606f'],f:['Follicular','#4fa68c'],o:['Mid-cycle','#eb9a4c'],l:['Luteal','#8f7fd0']};
+function cycHist(c){
+ if(!c.starts.length)return'';
+ const t=today(),from=Math.max(0,c.starts.length-6),list=[];
+ for(let i=from;i<c.starts.length;i++){const s=c.starts[i],nx=c.starts[i+1],len=nx?diff(s,nx):diff(s,t)+1,sg=P().hideOv?null:ovSigns(s,nx||addD(t,1));list.push({s,len,cur:!nx,pl:c.lens[i],ov:sg&&sg.src!=='signs'?diff(s,sg.day)+1:null})}
+ const mx=Math.max(35,...list.map(x=>x.len)),g=c.gaps.slice(-6);
+ const lo=g.length?Math.min(...g):null,hi=g.length?Math.max(...g):null,reg=g.length>=2?(hi-lo<=7?'Regular':'Varies a lot'):null;
+ return `<h3 style="margin:4px 0 4px">Cycle history</h3>
+ ${g.length?`<div class="cystats"><span><b>${c.cl}</b> day average</span><span><b>${lo===hi?lo:lo+'–'+hi}</b> day range</span>${reg?`<span class="rg ${reg==='Regular'?'ok':''}">${reg}</span>`:''}</div>`:''}
+ <div class="cyh">${list.slice().reverse().map((x,j)=>`<div class="cyr" style="--j:${j}"><span class="cyd">${fmt(x.s,{month:'short',day:'numeric'})}</span><div class="cyt"><i class="cyp" style="width:${Math.min(x.pl,x.len)/mx*100}%"></i><i class="cyrest ${x.cur?'cur':''}" style="left:${Math.min(x.pl,x.len)/mx*100}%;width:${Math.max(0,x.len-x.pl)/mx*100}%"></i>${x.ov?`<em class="cyo" style="left:${(x.ov-.5)/mx*100}%">${SPARK}</em>`:''}</div><b class="cyl">${x.cur?'Day '+x.len:x.len+' d'}</b></div>`).join('')}</div>
+ <p class="small mut" style="margin-top:6px">${reg==='Varies a lot'?'Your cycles vary by more than a week. That’s worth mentioning to your doctor.':'Rose is your period, mint is the rest of the cycle'+(list.some(x=>x.ov)?', and the sparkle is ovulation.':'.')}</p>`;
+}
+function patterns(){
+ const c=cycles();if(c.starts.length<1)return null;
+ const O=ovu(),L=O?O.L:14,t=today(),ks=[];for(let i=179;i>=0;i--)ks.push(addD(t,-i));
+ const rows=ks.map(k=>{const d=S.days[k],cd=cdOf(k,c);return d&&cd?{k,d,cd,ph:phaseAt(cd,c,L)}:null}).filter(Boolean);
+ const pain={p:[],f:[],o:[],l:[]},mood={p:[],f:[],o:[],l:[]};
+ rows.forEach(r=>{if(r.d.pain!=null)pain[r.ph].push(r.d.pain);if(r.d.mood)mood[r.ph].push(r.d.mood)});
+ const ph=Object.keys(pain).filter(p=>pain[p].length>=2);if(ph.length<2)return null;
+ const pa=Object.fromEntries(ph.map(p=>[p,avg(pain[p])])),srt=ph.slice().sort((a,b)=>pa[b]-pa[a]);
+ const out=[];
+ if(pa[srt[0]]-pa[srt[srt.length-1]]>=1)out.push(`Pain is highest in your <b>${PHN[srt[0]][0].toLowerCase()}</b> phase (${r1(pa[srt[0]])} on average) and lowest in your <b>${PHN[srt[srt.length-1]][0].toLowerCase()}</b> phase (${r1(pa[srt[srt.length-1]])}).`);
+ const byd={};rows.forEach(r=>{if(r.d.pain!=null)(byd[r.cd]=byd[r.cd]||[]).push(r.d.pain)});
+ let best=null;for(let d=1;d<c.cl;d++){const a=byd[d],b=byd[d+1];if(a&&b&&a.length>=2&&b.length>=2){const v=(avg(a)+avg(b))/2;if(!best||v>best.v)best={d,v}}}
+ if(best&&best.v>=4)out.push(`Your worst pain usually lands on <b>cycle days ${best.d} to ${best.d+1}</b>. Planning rest and pain relief ahead of those days may help.`);
+ const mp=Object.keys(mood).filter(p=>mood[p].length>=3);if(mp.length>=2){const ma=Object.fromEntries(mp.map(p=>[p,avg(mood[p])])),ms=mp.slice().sort((a,b)=>ma[a]-ma[b]);if(ma[ms[ms.length-1]]-ma[ms[0]]>=.7)out.push(`Your mood tends to dip in your <b>${PHN[ms[0]][0].toLowerCase()}</b> phase. Be extra gentle with yourself then.`)}
+ const sc={};rows.forEach(r=>[...(r.d.sym||[]),...(r.d.fx||[])].forEach(s=>{(sc[s]=sc[s]||{n:0,p:{p:0,f:0,o:0,l:0}}).n++;sc[s].p[r.ph]++}));
+ Object.entries(sc).filter(([,v])=>v.n>=3).map(([s,v])=>{const top=Object.entries(v.p).sort((a,b)=>b[1]-a[1])[0];return{s,ph:top[0],n:top[1],tot:v.n}}).filter(x=>x.n/x.tot>=.6).sort((a,b)=>b.tot-a.tot).slice(0,2)
+  .forEach(x=>out.push(`<b>${esc(x.s)}</b> mostly shows up in your ${PHN[x.ph][0].toLowerCase()} phase (${x.n} of ${x.tot} days).`));
+ const mxp=Math.max(...ph.map(p=>pa[p]),1);
+ const bars=`<div class="phbars">${['p','f','o','l'].map((p,j)=>`<div class="phb" style="--j:${j}"><span>${PHN[p][0]}</span><div class="tr"><i style="width:${pa[p]!=null?pa[p]/10*100:0}%;background:linear-gradient(90deg,${PHN[p][1]}55,${PHN[p][1]})"></i></div><em>${pa[p]!=null?r1(pa[p]):'–'}</em></div>`).join('')}</div>`;
+ return{bars,out,days:rows.length};
+}
+function patternsHTML(){const p=patterns();
+ if(!p)return `<section class="card"><h2>Your patterns</h2><p class="mut small">After a cycle or two of check-ins, Bloom will show how pain, mood and symptoms change across your cycle.</p></section>`;
+ return `<section class="card pats"><div class="chd"><h2>Your patterns</h2><span class="small mut">Last 6 months</span></div><h3 style="margin:0 0 8px;font-size:15px">Average pain by phase</h3>${p.bars}${p.out.length?p.out.map((s,j)=>`<div class="insight" style="--j:${j}">${s}</div>`).join(''):'<p class="small mut">No strong patterns yet. Keep checking in.</p>'}<p class="note">Based on ${p.days} logged days. Patterns aren’t proof of cause, but they’re great to show your doctor.</p></section>`}
+
+/* ---------- passcode lock ---------- */
+async function hashPin(pin){const salt='bloom:'+(S.pinSalt||'');try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+pin));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const ch of salt+pin)h=((h<<5)+h+ch.charCodeAt(0))|0;return'd'+(h>>>0).toString(16)}}
+let lockBuf='',lockMode=null,lockFirst='',hiddenAt=0;
+function lockHTML(title,sub){return `<div class="lk-in"><div class="lk-bloom" aria-hidden="true"><svg viewBox="-16 -16 32 32">${[0,72,144,216,288].map((a,i)=>`<path d="M0 -2C4 -5 4.5 -11 0 -14.5C-4.5 -11 -4 -5 0 -2Z" transform="rotate(${a})" fill="#fff" fill-opacity="${.95-i*.08}"/>`).join('')}<circle r="2.6" fill="#f6d28a"/></svg></div>
+ <h2 id="lkt">${title}</h2><p id="lks">${sub}</p><div class="lk-dots" id="lkd">${'<i></i>'.repeat(4)}</div>
+ <div class="lk-pad">${[1,2,3,4,5,6,7,8,9,'',0,'del'].map(n=>n===''?'<span></span>':`<button class="lk-k" data-k="${n}" aria-label="${n==='del'?'Delete':n}">${n==='del'?'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11v14H9l-6-7z"/><path d="M13 9.5l5 5M18 9.5l-5 5"/></svg>':n}</button>`).join('')}</div>
+ ${lockMode==='unlock'?'<button class="lk-forgot" data-k="forgot">Forgot passcode?</button>':'<button class="lk-forgot" data-k="cancel">Cancel</button>'}</div>`}
+function showLock(mode){lockMode=mode;lockBuf='';let el=$('#lock');if(!el){el=document.createElement('div');el.id='lock';el.className='lock';el.setAttribute('role','dialog');el.setAttribute('aria-label','Passcode');document.body.appendChild(el);el.addEventListener('click',lockTap)}
+ el.innerHTML=lockHTML(mode==='unlock'?'Welcome back':mode==='set1'?'Choose a passcode':'Enter it again',mode==='unlock'?'Enter your passcode':mode==='set1'?'4 digits. Only this phone knows it.':'Just to be sure');el.classList.remove('out');el.classList.add('on');document.body.classList.add('locked')}
+function hideLock(){const el=$('#lock');if(!el)return;el.classList.add('out');document.body.classList.remove('locked');setTimeout(()=>{el.classList.remove('on','out')},520)}
+function lockDots(err){const d=$('#lkd');if(!d)return;d.innerHTML=[0,1,2,3].map(i=>`<i class="${i<lockBuf.length?'f':''}"></i>`).join('');if(err){d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake')}}
+async function lockTap(e){const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;hapt();
+ if(k==='forgot'){ask('Forgot your passcode? The only way in is to erase everything on this phone and start fresh. A backup file can restore it.','Erase and start fresh',()=>{S=fresh();save();hideLock();go('today');toast('Fresh start')});return}
+ if(k==='cancel'){hideLock();return}
+ if(k==='del'){lockBuf=lockBuf.slice(0,-1);lockDots();return}
+ if(lockBuf.length>=4)return;lockBuf+=k;lockDots();if(lockBuf.length<4)return;
+ const pin=lockBuf;await new Promise(r=>setTimeout(r,160));
+ if(lockMode==='unlock'){if(await hashPin(pin)===S.pin){hideLock()}else{lockBuf='';lockDots(true);$('#lks').textContent='Not quite. Try again.'}}
+ else if(lockMode==='set1'){lockFirst=pin;showLock('set2')}
+ else if(lockMode==='set2'){if(pin===lockFirst){S.pinSalt=Math.random().toString(36).slice(2,10);S.pin=await hashPin(pin);save();hideLock();toast('Passcode on');if(location.hash.includes('setup'))vSetup()}else{lockFirst='';showLock('set1');$('#lks').textContent='Those didn’t match. Let’s try again.'}}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();document.body.classList.add('veil')}else{document.body.classList.remove('veil');if(S.pin&&Date.now()-hiddenAt>60000&&!document.body.classList.contains('locked'))showLock('unlock')}});
+
 /* ---------- router ---------- */
 const VIEWS={today:vToday,calendar:vCal,trends:vTrends,care:vCare,notes:vNotes,setup:vSetup};
 let cur='today';
@@ -1435,6 +1573,7 @@ V.addEventListener('click',async e=>{
  if(ds.go){if(ds.tab)ntab=ds.tab;if(ds.ctab2)ctab=ds.ctab2;go(ds.go);return}
  if(b.matches('.opt,.chip,.take,.btn,.sc'))hapt();
  if(ds.chip){const d=day(sel),a=new Set(d[ds.chip]||[]);a.has(ds.v)?a.delete(ds.v):a.add(ds.v);setDay(sel,{[ds.chip]:[...a]});refreshDet();return}
+ if(ds.water){const n=+ds.water,v=(day(sel).water||0)===n?n-1:n;setDay(sel,{water:v||undefined});refreshDet();if(v===8)toast('All 8 glasses. Lovely.');return}
  if(ds.ov){const v=day(sel)[ds.ov]===ds.v?undefined:ds.v;setDay(sel,{[ds.ov]:v});refreshDet();refreshOv();if(ds.ov==='lh'&&v==='peak')toast('Ovulation likely in the next day or two');return}
  if(ds.flow){const cf=day(sel).flow==='vheavy'?'heavy':day(sel).flow;const v=cf===ds.flow?undefined:ds.flow;setDay(sel,{flow:v});b.parentNode.querySelectorAll('button').forEach(c=>{c.classList.toggle('on',c===b&&!!v);c.setAttribute('aria-pressed',c===b&&!!v)});$('#hero').innerHTML=ringHTML();updProg();return}
  if(ds.scale){const v=+ds.v,nv=day(sel)[ds.scale]===v?undefined:v;setDay(sel,{[ds.scale]:nv});b.parentNode.querySelectorAll('button').forEach(c=>c.classList.toggle('on',c===b&&nv!=null));if(ds.scale==='energy')refreshDet();else updProg();return}
@@ -1461,6 +1600,8 @@ V.addEventListener('click',async e=>{
   case 'periodtoday':{sel=today();setDay(today(),{flow:'medium'});vToday();toast('Period logged');break}
   case 'toci':document.getElementById('ci')?.scrollIntoView({behavior:'smooth'});break;
   case 'setup':go('setup');break;
+  case 'pinon':case 'pinchange':showLock('set1');break;
+  case 'pinoff':ask('Turn off the passcode?','Turn off',()=>{delete S.pin;delete S.pinSalt;save();vSetup();toast('Passcode off')});break;
   case 'ovlog':{sel=today();openRows.add('ov');vToday();setTimeout(()=>document.querySelector('[data-row="ov"]')?.scrollIntoView({behavior:'smooth',block:'center'}),60);break}
   case 'hideban':S.hideBanner=true;save();vToday();break;
   case 'cm-':case 'cm+':{let[y,m]=calM;m+=ds.act==='cm+'?1:-1;if(m<0){m=11;y--}if(m>11){m=0;y++}calM=[y,m];vCal();break}
@@ -1481,6 +1622,7 @@ V.addEventListener('input',e=>{
  const el=e.target;
  if(el.id==='painr'&&+el.value!==lastPain){lastPain=+el.value;hapt()}
  if(el.id==='painr'){const v=+el.value;el.classList.remove('unset');$('#pn').textContent=v;$('#pn').style.color=painCol(v);$('#pw').textContent=PAINW[v];setDay(sel,{pain:v});updProg();return}
+ if(el.id==='wt'){clearTimeout(el._t);el._t=setTimeout(()=>{const v=el.value.trim();setDay(sel,{wt:v&&!isNaN(+v)?+v:undefined})},500);return}
  if(el.id==='bbt'){clearTimeout(el._t);el._t=setTimeout(()=>{const v=el.value.trim();setDay(sel,{bbt:v&&!isNaN(+v)?+v:undefined});refreshOv()},500);return}
  if(el.id==='dnote'){clearTimeout(el._t);el._t=setTimeout(()=>setDay(sel,{note:el.value}),400);return}
  if(el.dataset.rel!=null){const r=[...(day(sel).relief||[])];r[+el.dataset.rel]={...r[+el.dataset.rel],[el.dataset.f]:el.value};clearTimeout(el._t);el._t=setTimeout(()=>setDay(sel,{relief:r}),300);return}
@@ -1513,6 +1655,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur==='to
 
 /* ---------- boot ---------- */
 if('serviceWorker' in navigator&&!framed&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if(S.pin)showLock('unlock');
 route();
 }
 </script>
