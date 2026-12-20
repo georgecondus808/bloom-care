@@ -584,6 +584,46 @@ body.veil .main,body.veil .top{filter:blur(18px)}
 .gl .gw{fill:#7fc3dc;opacity:0;transform-origin:50% 100%;transform:scaleY(.2);transition:opacity .3s,transform .45s cubic-bezier(.2,1.3,.4,1)}
 .gl.on .gw{opacity:.9;transform:none}
 .dots .sx{background:#c76b98}.dots .pt2{background:#7d8fc9}
+/* ---------- learn ---------- */
+.nav .in{grid-template-columns:repeat(6,minmax(0,1fr))}
+.nav a{font-size:11.5px}
+.lsearch{position:relative;margin:0 0 12px}
+.lsearch svg{position:absolute;left:16px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+.lsearch input{width:100%;height:52px;border-radius:99px;border:1px solid var(--line);background:var(--card);padding:0 18px 0 46px;font-size:16px;box-shadow:var(--shadow);-webkit-appearance:none;appearance:none;transition:box-shadow .25s,border-color .25s}
+.lsearch input:focus{outline:none;border-color:color-mix(in srgb,var(--sea) 50%,var(--line));box-shadow:0 0 0 4px color-mix(in srgb,var(--sea) 14%,transparent),var(--shadow)}
+.lstage{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 14px;padding:2px 16px 6px;scrollbar-width:none}
+.lstage::-webkit-scrollbar{display:none}
+.lstage button{flex:none;border:0;border-radius:99px;padding:9px 16px;font-weight:700;font-size:14.5px;background:var(--card);color:var(--mut);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;transition:background .3s,color .3s,transform .18s cubic-bezier(.2,1.4,.4,1)}
+.lstage button.on{background:linear-gradient(145deg,var(--sea),color-mix(in srgb,var(--sea) 70%,#000));color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--sea) 30%,transparent)}
+.lstage button:active{transform:scale(.94)}
+.lsec{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--j)*70ms)}
+.lsh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.lsh h2{margin:0}
+.lsi{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 14px rgba(20,50,48,.12)}
+.lsi svg{width:22px;height:22px}
+.lt{border-top:1px solid var(--line)}
+.lt:first-of-type{border-top:0}
+.lt summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 0;cursor:pointer}
+.lt summary::-webkit-details-marker{display:none}
+.lt summary span{flex:1;display:flex;flex-direction:column;gap:2px}
+.lt summary b{font-size:16px;line-height:1.3}
+.lt summary small{color:var(--mut);font-size:13.5px;line-height:1.4}
+.lt .chv{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.lt[open] .chv{transform:rotate(90deg)}
+.lb{padding:0 0 14px;animation:lbin .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lbin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.lb ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.lb li{position:relative;padding-left:20px;font-size:15px;line-height:1.55}
+.lb li::before{content:"";position:absolute;left:3px;top:.62em;width:7px;height:7px;border-radius:50%;background:linear-gradient(145deg,#a8dccb,var(--sea))}
+.lwarn{margin:12px 0 0;padding:10px 14px;border-radius:14px;background:var(--redbg);color:var(--red);font-weight:700;font-size:14.5px}
+.lsrc{margin:10px 0 0;font-size:12.5px;color:var(--mut);font-weight:600}
+.ltab{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.ltr{display:flex;flex-direction:column;padding:10px 14px;border-radius:14px;background:var(--soft)}
+.ltr b{font-size:15px}.ltr span{font-size:13px;color:var(--mut);font-weight:600}
+@media(prefers-reduced-motion:reduce){.lsec,.lb{animation:none}}
+.seg button{flex:1 1 0;padding:0 6px;font-size:15px;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+@media(max-width:380px){.seg button{font-size:14px;padding:0 4px}}
 </style>
 </head>
 <body>
@@ -600,6 +640,7 @@ body.veil .main,body.veil .top{filter:blur(18px)}
   <a href="#calendar" data-v="calendar"><svg viewBox="0 0 24 24"><circle class="d" cx="12" cy="12" r="8.5" fill="none" stroke-width="3.2"/><path class="k" d="M12 1.8c1.4 1.9 2.6 3.4 2.6 4.6a2.6 2.6 0 0 1-5.2 0c0-1.2 1.2-2.7 2.6-4.6z"/></svg><span>Cycle</span></a>
   <a href="#trends" data-v="trends"><svg viewBox="0 0 24 24"><path class="d" d="M3 20V14c3-1 4-6 7-6s4 5 7 4 3-5 4-6v14z"/><path class="ln" d="M3 14c3-1 4-6 7-6s4 5 7 4 3-5 4-6"/></svg><span>Trends</span></a>
   <a href="#care" data-v="care"><svg viewBox="0 0 24 24"><path class="d" d="M12 20.5s-8-4.8-8-10.6A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.9c0 5.8-8 10.6-8 10.6z"/><path class="k" d="M12 18c0-4 1.5-7 5-8.5-.5 3.8-2.4 6.6-5 8.5z"/></svg><span>Care</span></a>
+  <a href="#learn" data-v="learn"><svg viewBox="0 0 24 24"><path class="d" d="M3.5 5.5c3-1 6-1 8.5 1v13c-2.5-2-5.5-2-8.5-1z"/><path class="d" d="M20.5 5.5c-3-1-6-1-8.5 1v13c2.5-2 5.5-2 8.5-1z" opacity=".55"/><path class="k" d="M17 3.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z"/></svg><span>Learn</span></a>
   <a href="#notes" data-v="notes"><svg viewBox="0 0 24 24"><rect class="d" x="4.5" y="3" width="15" height="18" rx="3"/><path class="ln" d="M8.5 8.5h7M8.5 12.5h7M8.5 16.5h4"/><path class="k" d="M15 3h3v6l-1.5-1.2L15 9z"/></svg><span>Notes</span></a>
 </div></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1548,8 +1589,226 @@ async function lockTap(e){const b=e.target.closest('[data-k]');if(!b)return;cons
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();document.body.classList.add('veil')}else{document.body.classList.remove('veil');if(S.pin&&Date.now()-hiddenAt>60000&&!document.body.classList.contains('locked'))showLock('unlock')}});
 
+/* ---------- LEARN ---------- */
+const STG=[['all','Everyone'],['t','Teens'],['a','20s–30s'],['m','40s'],['o','50+']];
+const LSEC=[
+ {id:'cyc',t:'Your cycle',c:['#ffd3d6','#e0606f'],ic:'<path d="M12 3c3 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.8 6-11z"/>'},
+ {id:'prob',t:'When to get checked',c:['#ffe3c4','#e08a3c'],ic:'<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17h.01"/>'},
+ {id:'cond',t:'Common conditions',c:['#ece6fb','#8f7fd0'],ic:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>'},
+ {id:'life',t:'Life stages',c:['#d9f1e6','#4fa68c'],ic:'<path d="M12 21V11"/><path d="M12 11C12 6 8 4 4 4c0 5 3 7 8 7zM12 13c0-4 3-6 7-6 0 4-3 6-7 6z"/>'},
+ {id:'scr',t:'Checkups and screenings',c:['#dcebf7','#4b86b4'],ic:'<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 3.5h6v3H9zM8.5 12l2.5 2.5 4.5-4.5"/>'},
+ {id:'sex',t:'Sexual health',c:['#fbe0ea','#c76b98'],ic:'<path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z"/>'},
+ {id:'body',t:'Heart, bones and mind',c:['#ffe0dc','#d6604f'],ic:'<path d="M3 12h4l2-5 3 10 2-5h7"/>'},
+ {id:'smart',t:'Be smart about your health',c:['#f3ecd9','#a8873a'],ic:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'}];
+const LEARN=[
+ // cycle
+ {s:'cyc',t:'What a normal period looks like',g:'tamo',sum:'Cycle length, how long it lasts and how much is normal.',b:[
+  'A cycle counts from the first day of one period to the first day of the next.',
+  'For adults, a normal cycle is 21 to 35 days. In the first few years after periods start, 21 to 45 days is normal.',
+  'A period usually lasts 2 to 7 days.',
+  'Cycles can shift a few days month to month. That’s normal.',
+  'Stress, illness, travel, weight changes, hard exercise, breastfeeding and many medicines can change your cycle.'],src:'ACOG'},
+ {s:'cyc',t:'The 4 phases, in plain words',g:'tamo',sum:'Why you can feel so different from week to week.',b:[
+  '<b>Period:</b> the lining of the uterus sheds. Cramps and tiredness are common.',
+  '<b>Follicular:</b> estrogen rises after your period. Many people feel more energy and a better mood.',
+  '<b>Ovulation:</b> an egg is released, usually 12 to 16 days before the next period. Some feel a one-sided twinge or notice clear, stretchy discharge.',
+  '<b>Luteal:</b> progesterone rises. Bloating, sore breasts, cravings and mood changes (PMS) can show up the week before a period.'],src:'ACOG, NIH'},
+ {s:'cyc',t:'PMS and PMDD',g:'tam',sum:'When pre-period mood changes are more than “just PMS.”',b:[
+  'PMS is common: bloating, sore breasts, irritability or tiredness in the days before a period, easing once it starts.',
+  'PMDD is a severe form. Depression, anxiety, anger or feeling out of control make it hard to work, study or get along with people.',
+  'PMDD is real and treatable. Track your symptoms for 2 cycles and show your doctor.',
+  'Exercise, sleep, less caffeine and alcohol, and some medicines can help both.'],warn:'If you ever think about hurting yourself, call or text 988 any time.',src:'ACOG, NIMH'},
+ {s:'cyc',t:'Pads, tampons and cups, safely',g:'ta',sum:'Simple habits that prevent problems.',b:[
+  'Change tampons every 4 to 8 hours and use the lowest absorbency that works for your flow.',
+  'Never leave a tampon in overnight for more than 8 hours.',
+  'Menstrual cups and discs can be worn up to 12 hours. Wash them as the maker says.',
+  'Toxic shock syndrome is rare but serious: sudden fever, vomiting, a sunburn-like rash or dizziness while using a tampon or cup means remove it and get care right away.'],src:'FDA'},
+ // when to get checked
+ {s:'prob',t:'Heavy bleeding',g:'tamo',sum:'You don’t have to live with it.',b:[
+  'Soaking through a pad or tampon every hour for several hours in a row.',
+  'Needing to double up pads, or change in the night.',
+  'Blood clots the size of a quarter or bigger.',
+  'A period that lasts longer than 7 days.',
+  'Feeling tired, short of breath or dizzy can mean low iron (anemia) from blood loss.',
+  'Causes include fibroids, polyps, adenomyosis, thyroid problems and bleeding disorders. Most are very treatable.'],warn:'Heavy bleeding with fainting or a racing heart: call 911.',src:'CDC, ACOG'},
+ {s:'prob',t:'Painful periods',g:'tamo',sum:'Some cramping is normal. Pain that stops your life isn’t.',b:[
+  'Mild cramps for a day or two that ease with ibuprofen or heat are common.',
+  'See a doctor if pain makes you miss school or work, gets worse over the years, or doesn’t improve with pain relievers.',
+  'Pain with sex, bowel movements or peeing, especially around your period, can point to endometriosis.',
+  'Describe pain with a number (0 to 10) and what it stops you from doing. Bloom’s monthly summary does this for you.'],src:'ACOG'},
+ {s:'prob',t:'Missed or irregular periods',g:'tamo',sum:'What it can mean and when to ask.',b:[
+  'Take a pregnancy test first if pregnancy is possible.',
+  'Get checked if you go 3 months with no period (and you’re not pregnant, breastfeeding or on a medicine that stops periods).',
+  'Get checked if cycles are often shorter than 21 days or longer than 35 (45 for teens).',
+  'Common causes: PCOS, thyroid problems, stress, low body weight, heavy exercise and perimenopause.'],src:'ACOG'},
+ {s:'prob',t:'Bleeding that needs a call',g:'tamo',sum:'Bleeding at times when it shouldn’t happen.',b:[
+  'Bleeding between periods or after sex.',
+  'Any bleeding during pregnancy.',
+  '<b>Any bleeding after menopause</b>, even spotting. Always get this checked.',
+  'Spotting can be normal when starting or changing birth control, but tell your doctor if it lasts beyond a few months.'],src:'ACOG'},
+ // conditions
+ {s:'cond',t:'Endometriosis',g:'tam',sum:'About 1 in 10 women of reproductive age.',b:[
+  'Tissue like the uterine lining grows outside the uterus, causing inflammation, pain and sometimes trouble getting pregnant.',
+  'Signs: very painful periods, pain with sex, pain with bowel movements or peeing during periods, long-lasting pelvic pain, tiredness.',
+  'It often takes years to diagnose because pain gets brushed off. Keep a log and keep asking.',
+  'Treatments: pain relief, hormone medicines and surgery. A specialist (an endometriosis surgeon) can help.'],src:'WHO, ACOG'},
+ {s:'cond',t:'PCOS (polycystic ovary syndrome)',g:'tam',sum:'A common hormone condition.',b:[
+  'Signs: irregular or missed periods, extra hair on the face or body, acne, thinning hair and weight gain.',
+  'It raises the risk of diabetes and heart disease, so checkups matter.',
+  'It’s a common cause of trouble getting pregnant, and very treatable.',
+  'Movement, balanced meals and medicines can help regulate cycles and symptoms.'],src:'CDC, NIH'},
+ {s:'cond',t:'Fibroids and adenomyosis',g:'amo',sum:'Very common, often not dangerous, but can cause heavy bleeding.',b:[
+  'Fibroids are non-cancer growths in the uterus. Many women have them by age 50.',
+  'Adenomyosis is when the uterine lining grows into the muscle wall, causing heavy, painful periods.',
+  'Signs: heavy or long periods, pelvic pressure, needing to pee often, a swollen belly.',
+  'Options range from medicines to procedures to surgery. Ask about all of them.'],src:'ACOG, NIH'},
+ {s:'cond',t:'UTIs, yeast and BV',g:'tamo',sum:'Common infections and how to tell them apart.',b:[
+  '<b>UTI:</b> burning when you pee, needing to go often, cloudy or bloody urine. Needs antibiotics.',
+  '<b>Yeast infection:</b> itching and thick white discharge.',
+  '<b>BV (bacterial vaginosis):</b> thin gray discharge with a fishy smell. Needs treatment from a doctor.',
+  'If it’s your first time, you’re pregnant, or it keeps coming back, see a doctor instead of guessing.'],warn:'Fever, back or side pain with UTI symptoms can mean a kidney infection: get seen the same day.',src:'CDC, ACOG'},
+ {s:'cond',t:'Thyroid and anemia',g:'tamo',sum:'Two quiet causes of tiredness and period changes.',b:[
+  'Thyroid problems can cause heavy, light or missed periods, weight changes, feeling cold or hot, and tiredness. A simple blood test checks it.',
+  'Iron-deficiency anemia is common with heavy periods. Signs: tiredness, pale skin, shortness of breath, craving ice.',
+  'Women 19 to 50 need about 18 mg of iron a day; after 50, about 8 mg. Ask before taking iron pills.'],src:'NIH'},
+ // life stages
+ {s:'life',t:'First periods (teens)',g:'t',sum:'What to expect and when to ask.',b:[
+  'Most first periods come around age 12, usually about 2 to 3 years after breasts start to develop.',
+  'Cycles are often irregular for the first few years. That’s normal.',
+  'See a doctor if there’s no period by 15, or none within 3 years of breast development.',
+  'Also ask if periods last more than 7 days, soak a pad every 1 to 2 hours, or pain keeps you home.'],src:'ACOG'},
+ {s:'life',t:'Planning a pregnancy',g:'am',sum:'Good to know even if pregnancy isn’t the plan yet.',b:[
+  'Anyone who could become pregnant should take 400 mcg of folic acid daily. It helps prevent serious birth defects.',
+  'Book a checkup before trying: review medicines, vaccines and conditions like diabetes or thyroid.',
+  'Fertility slowly declines with age, faster after 35. If you’re under 35 and have tried for a year, or 35+ and tried for 6 months, see a doctor.',
+  'Some medicines aren’t safe in pregnancy. Ask before you try.'],src:'CDC, ACOG'},
+ {s:'life',t:'After having a baby',g:'am',sum:'Your health matters too.',b:[
+  'Baby blues (tearful, moody) in the first 2 weeks are common.',
+  'Postpartum depression affects about 1 in 8 new moms. It’s treatable, and it’s not your fault.',
+  'Get help for sadness lasting more than 2 weeks, not being able to care for yourself or the baby, or scary thoughts.',
+  'Go to your postpartum checkups, even if you feel fine.'],warn:'Call 911 for chest pain, trouble breathing, seizures, or thoughts of harming yourself or your baby.',src:'CDC, ACOG'},
+ {s:'life',t:'Perimenopause (usually 40s)',g:'m',sum:'The years of change before menopause.',b:[
+  'Hormones start to swing, often in your 40s, for several years before periods stop.',
+  'Signs: cycles get shorter, longer or skip; hot flashes; night sweats; poor sleep; mood changes; brain fog.',
+  'You can still get pregnant until you’ve gone 12 months with no period.',
+  'Many treatments help. Tell your doctor which symptoms bother you most.'],src:'ACOG, The Menopause Society'},
+ {s:'life',t:'Menopause',g:'mo',sum:'12 months in a row with no period.',b:[
+  'In the US, the average age is 51. Between 45 and 55 is typical.',
+  'Common symptoms: hot flashes, night sweats, vaginal dryness, trouble sleeping, mood changes.',
+  'Hormone therapy is the most effective treatment for hot flashes. For healthy women under 60 or within 10 years of menopause, the benefits usually outweigh the risks.',
+  'Non-hormone options and low-dose vaginal estrogen (for dryness) also work well.',
+  'Menopause before 40 is called early (premature) menopause. See a doctor.'],src:'ACOG, The Menopause Society'},
+ {s:'life',t:'After menopause',g:'o',sum:'Protecting bones, heart and comfort.',b:[
+  'Bone loss speeds up after menopause. Get 1,200 mg of calcium a day from food first, plus 600 to 800 IU of vitamin D.',
+  'Heart disease risk rises. Know your blood pressure, cholesterol and blood sugar numbers.',
+  'Leaking urine and vaginal dryness are common and treatable. Pelvic floor exercises and pelvic floor therapy help.',
+  'Any vaginal bleeding after menopause needs a checkup.'],src:'NIH, ACOG'},
+ // screenings
+ {s:'scr',t:'Screenings by age',g:'tamo',table:true,sum:'Checks that catch problems early (average risk, US).',rows:[
+  ['Every year','Well-woman visit and blood pressure check','All ages'],
+  ['Every 3 years','Pap test','21 to 29'],
+  ['Every 5 years','HPV test (you may be able to collect it yourself), or Pap every 3 years','30 to 65'],
+  ['Every 2 years','Mammogram','40 to 74'],
+  ['Every year if sexually active','Chlamydia and gonorrhea test','Under 25, or at higher risk'],
+  ['At least once','HIV test','15 to 65'],
+  ['Every 1 to 10 years, by test type','Colon cancer screening','45 to 75'],
+  ['Once, then as your doctor advises','Bone density (DXA) scan','65+, or younger with risk factors'],
+  ['Regularly','Depression and anxiety check-in','All adults'],
+  ['Every 3 years or so','Diabetes and cholesterol checks','35+, or earlier with risk factors']],
+  b:['Family history (for example breast, ovarian or colon cancer) can mean starting earlier. Tell your doctor.','Most of these are covered with no copay under US insurance as preventive care.'],src:'USPSTF, CDC, ACOG'},
+ {s:'scr',t:'Vaccines women often miss',g:'tamo',sum:'Quick wins for long-term health.',b:[
+  '<b>HPV vaccine:</b> best at 11 to 12, recommended through 26. Ages 27 to 45 can ask their doctor. It prevents most cervical cancers.',
+  '<b>Flu shot:</b> every year, including during pregnancy.',
+  '<b>Tdap:</b> during every pregnancy, to protect the baby from whooping cough.',
+  '<b>Shingles:</b> 2 doses at 50+.'],src:'CDC'},
+ // sexual health
+ {s:'sex',t:'Birth control basics',g:'tam',sum:'Bloom isn’t birth control. Here’s what is.',b:[
+  'The most effective options are the implant and IUDs: fewer than 1 in 100 get pregnant per year.',
+  'The pill, patch, ring and shot work well when used exactly on time.',
+  'Condoms are the only method that also protects against STIs.',
+  'Tracking apps that predict fertile days are not reliable birth control unless the app is FDA-cleared for it. Bloom is not.',
+  'Some medicines (like Myfembree) need non-hormonal birth control. Ask your doctor what fits.'],src:'CDC, ACOG'},
+ {s:'sex',t:'STIs and testing',g:'tamo',sum:'Many have no symptoms, so testing matters.',b:[
+  'Chlamydia and gonorrhea often have no symptoms but can cause infertility if untreated.',
+  'Get tested with each new partner, and yearly if you’re under 25 and sexually active.',
+  'Condoms lower the risk of most STIs. The HPV vaccine prevents HPV.',
+  'Most STIs are easy to treat or manage. Testing is confidential.'],src:'CDC'},
+ {s:'sex',t:'Comfort, desire and consent',g:'tamo',sum:'Sex should never hurt, and it’s always your choice.',b:[
+  'Pain with sex is common but not normal. Causes include dryness, infections, endometriosis and pelvic floor tightness. All are treatable.',
+  'Low desire changes with stress, medicines, hormones and relationships. It’s worth bringing up.',
+  'Consent can be taken back at any time.',
+  'If you don’t feel safe at home, the National Domestic Violence Hotline is 1-800-799-7233, any time.'],src:'ACOG, CDC'},
+ // heart, bones, mind
+ {s:'body',t:'Heart attack signs in women',g:'amo',sum:'Heart disease is the #1 cause of death for US women.',b:[
+  'Chest pain, pressure or squeezing is still the most common sign.',
+  'Women are more likely to also have shortness of breath, nausea, pain in the back, jaw, neck or arm, cold sweats, or unusual tiredness.',
+  'Know your numbers: blood pressure, cholesterol and blood sugar.',
+  'Pregnancy problems like high blood pressure or diabetes raise heart risk later. Tell your doctor about them.'],warn:'Think heart attack or stroke? Call 911. Don’t drive yourself.',src:'CDC, American Heart Association'},
+ {s:'body',t:'Stroke: BE FAST',g:'amo',sum:'Every minute counts.',b:[
+  '<b>B</b>alance loss, <b>E</b>yesight changes, <b>F</b>ace drooping, <b>A</b>rm weakness, <b>S</b>peech trouble: <b>T</b>ime to call 911.',
+  'Migraines with aura, smoking and estrogen birth control together raise stroke risk. Tell your doctor if you have migraines with aura.'],src:'CDC, American Stroke Association'},
+ {s:'body',t:'Strong bones for life',g:'tamo',sum:'Bones are built until about 30, then protected.',b:[
+  'Calcium: 1,300 mg a day for ages 9 to 18, 1,000 mg for 19 to 50, 1,200 mg for 51+.',
+  'Vitamin D: 600 IU a day up to age 70, 800 IU after.',
+  'Weight-bearing exercise (walking, dancing, light weights) and not smoking help most.',
+  'Some medicines lower bone density, including certain hormone treatments. Ask if you need a bone scan.'],src:'NIH'},
+ {s:'body',t:'Mental health',g:'tamo',sum:'Your mind is part of your health.',b:[
+  'Women are about twice as likely as men to have depression.',
+  'Hormone shifts (before periods, after birth, in perimenopause) can affect mood. That’s biology, not weakness.',
+  'Signs to act on: feeling down or numb most days for 2 weeks, losing interest in things, sleeping too much or too little, feeling hopeless.',
+  'Therapy, medicine, movement, sunlight and connection all help.'],warn:'Call or text 988 (Suicide and Crisis Lifeline) any time, day or night.',src:'NIMH'},
+ {s:'body',t:'Sleep and energy',g:'tamo',sum:'Small changes that add up.',b:[
+  'Adults need 7 or more hours a night.',
+  'Keep the same wake-up time, get morning light, and keep screens out of bed.',
+  'Ongoing tiredness can come from anemia, thyroid problems, sleep apnea or depression. Ask for a checkup instead of pushing through.'],src:'CDC'},
+ // be smart
+ {s:'smart',t:'Getting heard at the doctor',g:'tamo',sum:'Women’s pain is too often brushed off. Here’s how to push back kindly.',b:[
+  'Bring your log. Numbers and dates (like Bloom’s monthly summary) are hard to dismiss.',
+  'Describe impact: “Pain is 8 out of 10 and I miss 2 days of work a month.”',
+  'Lead with your top 1 to 2 concerns.',
+  'Ask: “What else could this be?” and “What’s the next step if this doesn’t work?”',
+  'If you’re dismissed, it’s okay to ask for a referral or a second opinion.',
+  'Bring someone with you, and ask for a chaperone during exams if you want one.'],src:'ACOG patient guidance'},
+ {s:'smart',t:'Know your family history',g:'tamo',sum:'It changes when screening should start.',b:[
+  'Ask relatives about breast, ovarian, uterine and colon cancer, heart disease, diabetes, blood clots and early menopause.',
+  'Note who had it and at what age.',
+  'A strong family history of breast or ovarian cancer can mean genetic counseling and earlier screening.'],src:'CDC'},
+ {s:'smart',t:'Spotting health myths',g:'tamo',sum:'How to tell good advice from marketing.',b:[
+  'Trust sources like ACOG, CDC, NIH, major hospitals and your own doctor.',
+  'Be careful with anything that sells a product while giving advice, promises a “cure,” or uses words like “detox” or “balance your hormones” with no details.',
+  'At-home hormone tests sold online often can’t diagnose anything on their own.',
+  'Before taking supplements, ask a doctor or pharmacist. Some interact with medicines.'],src:'FDA, NIH'},
+ {s:'smart',t:'Your records and rights',g:'tamo',sum:'Your health information belongs to you.',b:[
+  'You have the right to get copies of your medical records.',
+  'Use the patient portal to read test results and visit notes.',
+  'You can ask for the cost of tests ahead of time.',
+  'You can say no to any test or treatment, or ask for time to decide.'],src:'HHS'}];
+let lstage='all',lq='';
+function lsecIcon(x){return `<span class="lsi" style="background:linear-gradient(145deg,${x.c[0]},${x.c[1]})"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${x.ic}</svg></span>`}
+function learnList(){
+ const q=lq.trim().toLowerCase(),strip=h=>h.replace(/<[^>]+>/g,'');
+ const items=LEARN.filter(x=>(lstage==='all'||x.g.includes(lstage))&&(!q||(x.t+' '+x.sum+' '+(x.b||[]).join(' ')+' '+(x.rows||[]).flat().join(' ')).toLowerCase().includes(q)));
+ if(!items.length)return `<section class="card"><p class="mut">Nothing found for “${esc(lq)}”. Try another word, like “pain,” “bleeding” or “menopause.”</p></section>`;
+ let j=0;
+ return LSEC.map(sec=>{const its=items.filter(x=>x.s===sec.id);if(!its.length)return'';
+  return `<section class="card lsec" style="--j:${j++}"><div class="lsh">${lsecIcon(sec)}<h2>${sec.t}</h2></div>
+  ${its.map(x=>`<details class="lt"><summary><span><b>${x.t}</b><small>${x.sum}</small></span>${CHV}</summary><div class="lb">
+   ${x.table?`<div class="ltab">${x.rows.map(r=>`<div class="ltr"><b>${r[1]}</b><span>${r[0]} · ${r[2]}</span></div>`).join('')}</div>`:''}
+   <ul>${(x.b||[]).map(l=>`<li>${l}</li>`).join('')}</ul>
+   ${x.warn?`<p class="lwarn">${x.warn}</p>`:''}
+   <p class="lsrc">Source: ${x.src}</p></div></details>`).join('')}</section>`}).join('');
+}
+function vLearn(){
+ header('Learn','What every woman should know',glass([[LEARN.length+'','Topics'],['5','Life stages'],['988','Crisis line']]));
+ $('#view').innerHTML=`
+ <div class="lsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="lq" placeholder="Search topics" value="${esc(lq)}" aria-label="Search topics"></div>
+ <div class="lstage" role="tablist">${STG.map(([v,l])=>`<button class="${lstage===v?'on':''}" data-stage="${v}">${l}</button>`).join('')}</div>
+ <div id="llist">${learnList()}</div>
+ <p class="note" style="text-align:center">General information for learning, reviewed against ACOG, CDC, NIH, FDA and USPSTF guidance as of Dec 2026. It doesn’t replace advice from your own doctor. In an emergency, call 911.</p>`;
+}
+
 /* ---------- router ---------- */
-const VIEWS={today:vToday,calendar:vCal,trends:vTrends,care:vCare,notes:vNotes,setup:vSetup};
+const VIEWS={today:vToday,calendar:vCal,trends:vTrends,care:vCare,learn:vLearn,notes:vNotes,setup:vSetup};
 let cur='today';
 function route(){
  const h=location.hash.slice(1);cur=VIEWS[h]?h:'today';
@@ -1574,6 +1833,7 @@ V.addEventListener('click',async e=>{
  if(b.matches('.opt,.chip,.take,.btn,.sc'))hapt();
  if(ds.chip){const d=day(sel),a=new Set(d[ds.chip]||[]);a.has(ds.v)?a.delete(ds.v):a.add(ds.v);setDay(sel,{[ds.chip]:[...a]});refreshDet();return}
  if(ds.water){const n=+ds.water,v=(day(sel).water||0)===n?n-1:n;setDay(sel,{water:v||undefined});refreshDet();if(v===8)toast('All 8 glasses. Lovely.');return}
+ if(ds.stage){lstage=ds.stage;document.querySelectorAll('.lstage button').forEach(x=>x.classList.toggle('on',x===b));$('#llist').innerHTML=learnList();return}
  if(ds.ov){const v=day(sel)[ds.ov]===ds.v?undefined:ds.v;setDay(sel,{[ds.ov]:v});refreshDet();refreshOv();if(ds.ov==='lh'&&v==='peak')toast('Ovulation likely in the next day or two');return}
  if(ds.flow){const cf=day(sel).flow==='vheavy'?'heavy':day(sel).flow;const v=cf===ds.flow?undefined:ds.flow;setDay(sel,{flow:v});b.parentNode.querySelectorAll('button').forEach(c=>{c.classList.toggle('on',c===b&&!!v);c.setAttribute('aria-pressed',c===b&&!!v)});$('#hero').innerHTML=ringHTML();updProg();return}
  if(ds.scale){const v=+ds.v,nv=day(sel)[ds.scale]===v?undefined:v;setDay(sel,{[ds.scale]:nv});b.parentNode.querySelectorAll('button').forEach(c=>c.classList.toggle('on',c===b&&nv!=null));if(ds.scale==='energy')refreshDet();else updProg();return}
@@ -1622,6 +1882,7 @@ V.addEventListener('input',e=>{
  const el=e.target;
  if(el.id==='painr'&&+el.value!==lastPain){lastPain=+el.value;hapt()}
  if(el.id==='painr'){const v=+el.value;el.classList.remove('unset');$('#pn').textContent=v;$('#pn').style.color=painCol(v);$('#pw').textContent=PAINW[v];setDay(sel,{pain:v});updProg();return}
+ if(el.id==='lq'){lq=el.value;clearTimeout(el._t);el._t=setTimeout(()=>{$('#llist').innerHTML=learnList()},180);return}
  if(el.id==='wt'){clearTimeout(el._t);el._t=setTimeout(()=>{const v=el.value.trim();setDay(sel,{wt:v&&!isNaN(+v)?+v:undefined})},500);return}
  if(el.id==='bbt'){clearTimeout(el._t);el._t=setTimeout(()=>{const v=el.value.trim();setDay(sel,{bbt:v&&!isNaN(+v)?+v:undefined});refreshOv()},500);return}
  if(el.id==='dnote'){clearTimeout(el._t);el._t=setTimeout(()=>setDay(sel,{note:el.value}),400);return}
