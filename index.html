@@ -624,6 +624,9 @@ body.veil .main,body.veil .top{filter:blur(18px)}
 .seg button{flex:1 1 0;padding:0 6px;font-size:15px;scrollbar-width:none}
 .seg::-webkit-scrollbar{display:none}
 @media(max-width:380px){.seg button{font-size:14px;padding:0 4px}}
+button.pod{border:0;background:none;padding:4px 0;font:inherit;cursor:pointer;border-radius:12px;transition:transform .18s cubic-bezier(.2,1.4,.4,1)}
+button.pod:active{transform:scale(.9)}
+.linkbtn.inl{display:inline;padding:0;margin:0;min-height:0;font-size:inherit}
 </style>
 </head>
 <body>
@@ -911,7 +914,7 @@ function vToday(){
  header(P().name?greet+', '+P().name:greet,fmtL(t),ringHTML());
  const d=day(sel),isT=sel===t;
  const pods=[];for(let i=6;i>=0;i--){const k=addD(t,-i),dd=day(k);const on=P().mfStart&&k>=P().mfStart;
-  const stt=dd.mf?'ok':(on&&k<t?'miss':(k===t?'today':''));pods.push(`<div class="pod ${dd.mf?'ok':(on&&k<t?'miss':'')} ${k===t?'today':''}"><b>${miniBloom(stt)}</b><span>${DOW[parse(k).getDay()].slice(0,1)}</span></div>`)}
+  const stt=dd.mf?'ok':(on&&k<t?'miss':(k===t?'today':''));pods.push(`<button class="pod ${dd.mf?'ok':(on&&k<t?'miss':'')} ${k===t?'today':''}" data-dose="${k}" aria-label="${fmtL(k)}: ${dd.mf?'dose taken. Tap to change':'no dose logged. Tap to change'}"><b>${miniBloom(stt)}</b><span>${DOW[parse(k).getDay()].slice(0,1)}</span></button>`)}
  const takenT=day(t).mf;
  let mfInfo='';
  if(P().mfStart){const end=addMonths(P().mfStart,24),used=Math.max(0,diff(P().mfStart,t)),tot=diff(P().mfStart,end);
@@ -927,6 +930,7 @@ function vToday(){
  <section class="card" aria-label="Myfembree">
   <div class="med"><span class="capsule">${CAP}</span><div style="flex:1"><h2>Myfembree</h2><p>1 tablet daily · ${t12(P().remindAt)}</p></div></div>
   <div class="week">${pods.join('')}</div>
+  <p class="small mut" style="margin:-8px 0 10px;text-align:center">Logged the wrong day? Tap it to fix it.</p>
   <button class="take ${takenT?'done':''}" data-act="take">${takenT?CHECK+'Taken at '+t12(takenT):'Mark today’s dose taken'}</button>
   ${mfInfo}
   <div class="packfoot"><button class="linkbtn" data-act="ics">Set daily reminder</button>${P().mfStart?'':'<button class="linkbtn" data-act="setup">Add start date</button>'}${takenT?'<button class="linkbtn" data-act="untake">Undo</button>':''}${streak()>=2?`<span class="streak" style="margin-left:auto">${streak()} day streak</span>`:''}</div>
@@ -1036,7 +1040,7 @@ function dayPanel(k){
  <div class="chips" style="margin:10px 0">${FLOW.map(([v,l])=>`<button class="chip flow ${d.flow===v?'on':''}" data-cflow="${v}" data-k="${k}">${l}</button>`).join('')}</div>
  <dl class="kv">
   <dt>Pain</dt><dd>${d.pain!=null?d.pain+'/10 · '+PAINW[d.pain]:'Not logged'}</dd>
-  <dt>Myfembree</dt><dd>${d.mf?'Taken '+t12(d.mf):'Not logged'}</dd>
+  <dt>Myfembree</dt><dd>${d.mf?'Taken '+t12(d.mf):'Not logged'}${k<=today()?` · <button class="linkbtn inl" data-dose="${k}">${d.mf?'Change':'Log dose'}</button>`:''}</dd>
   ${(()=>{if(P().hideOv)return'';const O=ovu(),lv=fertLvl(O,k),od=isOvDay(O,k);return od||lv?`<dt>Cycle</dt><dd>${od?'Ovulation day'+(O&&O.src!=='est'&&O.day===k?'':' (estimated)'):lv===3?'Most fertile (estimated)':lv===2?'Fertile window (estimated)':'End of fertile window (estimated)'}</dd>`:''})()}
   ${d.lh?`<dt>LH test</dt><dd>${LHV.find(x=>x[0]===d.lh)[1]}</dd>`:''}
   ${d.cm?`<dt>Discharge</dt><dd>${CMV.find(x=>x[0]===d.cm)[1]}</dd>`:''}
@@ -1807,6 +1811,25 @@ function vLearn(){
  <p class="note" style="text-align:center">General information for learning, reviewed against ACOG, CDC, NIH, FDA and USPSTF guidance as of Dec 2026. It doesn’t replace advice from your own doctor. In an emergency, call 911.</p>`;
 }
 
+/* ---------- dose edits ---------- */
+function setDose(k,v){
+ setDay(k,{mf:v});const p=P();let msg='';
+ if(v&&(!p.mfStart||k<p.mfStart)){p.mfStart=k;msg='Start date set to '+fmt(k,{month:'short',day:'numeric'})}
+ if(!v&&p.mfStart===k){const nx=Object.keys(S.days).filter(x=>S.days[x].mf&&x>k).sort()[0];p.mfStart=nx||'';msg=nx?'Start date moved to '+fmt(nx,{month:'short',day:'numeric'}):'Start date cleared'}
+ save();route();if(msg)setTimeout(()=>toast(msg),250);
+}
+function doseSheet(k){
+ if(k>today())return;const d=day(k),isT=k===today();
+ $('#sheetbox').innerHTML=`<h2>Myfembree</h2><p class="mut" style="margin-top:-4px">${fmtL(k)}</p>
+ <p style="margin:12px 0 0">${d.mf?'Logged as taken at '+t12(d.mf)+'.':'No dose logged for this day.'}</p>
+ ${!d.mf?`<div class="field" style="margin-top:12px"><label for="dtime">Time taken</label><input type="time" id="dtime" value="${isT?nowHM():(P().remindAt||'20:00')}"></div>`:''}
+ <div class="btns" style="margin-top:16px">${d.mf?'<button class="btn danger" id="sy">Remove this dose</button>':'<button class="btn" id="sy">Mark as taken</button>'}<button class="btn sec2" id="sn">Cancel</button></div>
+ ${d.mf&&P().mfStart===k?'<p class="note">This is your first logged dose, so removing it also moves your Myfembree start date.</p>':''}`;
+ $('#sheet').classList.add('open');
+ $('#sy').onclick=()=>{const v=d.mf?undefined:($('#dtime')?.value||'20:00');$('#sheet').classList.remove('open');setDose(k,v);toast(v?'Dose logged':'Dose removed')};
+ $('#sn').onclick=()=>$('#sheet').classList.remove('open');
+}
+
 /* ---------- router ---------- */
 const VIEWS={today:vToday,calendar:vCal,trends:vTrends,care:vCare,learn:vLearn,notes:vNotes,setup:vSetup};
 let cur='today';
@@ -1834,6 +1857,7 @@ V.addEventListener('click',async e=>{
  if(ds.chip){const d=day(sel),a=new Set(d[ds.chip]||[]);a.has(ds.v)?a.delete(ds.v):a.add(ds.v);setDay(sel,{[ds.chip]:[...a]});refreshDet();return}
  if(ds.water){const n=+ds.water,v=(day(sel).water||0)===n?n-1:n;setDay(sel,{water:v||undefined});refreshDet();if(v===8)toast('All 8 glasses. Lovely.');return}
  if(ds.stage){lstage=ds.stage;document.querySelectorAll('.lstage button').forEach(x=>x.classList.toggle('on',x===b));$('#llist').innerHTML=learnList();return}
+ if(ds.dose){doseSheet(ds.dose);return}
  if(ds.ov){const v=day(sel)[ds.ov]===ds.v?undefined:ds.v;setDay(sel,{[ds.ov]:v});refreshDet();refreshOv();if(ds.ov==='lh'&&v==='peak')toast('Ovulation likely in the next day or two');return}
  if(ds.flow){const cf=day(sel).flow==='vheavy'?'heavy':day(sel).flow;const v=cf===ds.flow?undefined:ds.flow;setDay(sel,{flow:v});b.parentNode.querySelectorAll('button').forEach(c=>{c.classList.toggle('on',c===b&&!!v);c.setAttribute('aria-pressed',c===b&&!!v)});$('#hero').innerHTML=ringHTML();updProg();return}
  if(ds.scale){const v=+ds.v,nv=day(sel)[ds.scale]===v?undefined:v;setDay(sel,{[ds.scale]:nv});b.parentNode.querySelectorAll('button').forEach(c=>c.classList.toggle('on',c===b&&nv!=null));if(ds.scale==='energy')refreshDet();else updProg();return}
@@ -1850,8 +1874,8 @@ V.addEventListener('click',async e=>{
  if(ds.adel){S.appts=S.appts.filter(a=>a.id!==ds.adel);save();vNotes();return}
  if(ds.ndel){ask('Delete this note?','Delete',()=>{S.notes=S.notes.filter(n=>n.id!==ds.ndel);save();vNotes()});return}
  switch(ds.act){
-  case 'take':{if(day(today()).mf)return;setDay(today(),{mf:nowHM()});if(!P().mfStart){P().mfStart=today();save()}vToday();toast('Dose logged');break}
-  case 'untake':{setDay(today(),{mf:undefined});vToday();break}
+  case 'take':{if(day(today()).mf)return;setDose(today(),nowHM());toast('Dose logged');break}
+  case 'untake':{setDose(today(),undefined);break}
   case 'prev':sel=addD(sel,-1);vToday();break;
   case 'next':if(sel<today()){sel=addD(sel,1);vToday()}break;
   case 'sl-':case 'sl+':{const c=day(sel).sleep??7,v=Math.max(0,Math.min(16,c+(ds.act==='sl+'?.5:-.5)));setDay(sel,{sleep:day(sel).sleep==null?7:v});refreshDet();break}
