@@ -780,6 +780,9 @@ h1{font-size:clamp(30px,8.4vw,40px)}
 .dc.tod.f1{background:var(--blushsoft)}
 .dc.tod.f2{background:color-mix(in srgb,var(--blush) 45%,var(--card))}
 .dc.tod.f3,.dc.tod.f4,.dc.tod.f5{background:linear-gradient(160deg,#f4a3aa,#e06c79);color:#fff}
+.sheet .box h2{font-size:20px;line-height:1.3}
+.lab small{display:inline-flex;align-items:center}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -856,18 +859,25 @@ const fresh=()=>({v:1,profile:{name:'',surgery:'',mfStart:'',remindAt:'20:00',cy
 let S;
 let store=true;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){store=false;return false}};
-try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){store=false}
-if(!S||S.v!==1){S=fresh();save()}
+const norm=o=>{const f=fresh();o.profile={...f.profile,...(o.profile||{})};o.profile.contacts={...f.profile.contacts,...(o.profile.contacts||{})};
+ if(!o.days||typeof o.days!=='object'||Array.isArray(o.days))o.days={};if(!o.rec||typeof o.rec!=='object')o.rec={};
+ for(const k of ['qs','appts','notes'])if(!Array.isArray(o[k]))o[k]=k==='qs'?f.qs:[];return o};
+{let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){store=false}
+ try{S=JSON.parse(raw||'null')}catch(e){S=null}
+ if(S&&S.v===1&&typeof S==='object')norm(S);
+ else{if(raw){try{localStorage.setItem(KEY+'.rescue',raw)}catch(e){}}S=fresh();save()}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 const P=()=>S.profile;
 const day=k=>S.days[k]||{};
-const setDay=(k,patch)=>{const d={...day(k),...patch};S.days[k]=d;save();flash()};
+const empty=v=>v==null||v===''||(Array.isArray(v)&&!v.length);
+const hasData=d=>!!d&&Object.values(d).some(v=>!empty(v));
+const setDay=(k,patch)=>{const d={...day(k),...patch};for(const f of Object.keys(d))if(empty(d[f]))delete d[f];if(Object.keys(d).length)S.days[k]=d;else delete S.days[k];save();flash()};
 let flashT;const flash=()=>{const el=$('#saved');if(el){el.textContent='Saved';clearTimeout(flashT);flashT=setTimeout(()=>{el.textContent=''},1400)}};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200)};
 
 /* ---------- derived: cycle ---------- */
 function cycles(){
- const ks=Object.keys(S.days).filter(k=>PERIOD.has(S.days[k].flow)).sort();
+ const t0=today(),ks=Object.keys(S.days).filter(k=>k<=t0&&PERIOD.has(S.days[k].flow)).sort();
  const set=new Set(ks),starts=[];
  for(const k of ks)if(!set.has(addD(k,-1))&&!set.has(addD(k,-2)))starts.push(k);
  const lens=starts.map(s=>{let n=0,k=s,gap=0;while(gap<2&&n<15){if(set.has(k)){n=diff(s,k)+1;gap=0}else gap++;k=addD(k,1)}return n});
@@ -1045,7 +1055,7 @@ function ringHTML(){
  const core=`<circle cx="100" cy="100" r="44" fill="url(#bglow)"/><circle class="core" cx="100" cy="100" r="31" fill="url(#bcore)"/>`;
  let center,below;
  if(!has){center=`<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="${DROP}" fill="#e0606f"/><path d="M10 9c-1 1.5-2 3-2 4.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></svg>`;below=`<p class="bline">When your period comes, tap the button below and your cycle will bloom here.</p>`}
- else{const ph=phOf(Math.min(cd,n));const od=O&&!O.stale?diff(t,O.day):null;const late=c.late?`Period ${c.late} ${c.late===1?'day':'days'} late`:(ph.k==='p'?'Period now':od!=null&&od>0&&od<=9?'Ovulation in '+od+(od===1?' day':' days'):od===0?(O.src==='est'?'Ovulation day (est.)':'Ovulation day'):'Next period in '+diff(t,c.next)+' days');
+ else{const ph=phOf(Math.min(cd,n));const od=O&&!O.stale?diff(t,O.day):null;const late=c.late?`Period ${c.late} ${c.late===1?'day':'days'} late`:(ph.k==='p'?'Period now':od!=null&&od>0&&od<=9?'Ovulation in '+od+(od===1?' day':' days'):od===0?(O.src==='est'?'Ovulation day (est.)':'Ovulation day'):(n=>n<=0?'Period expected today':n===1?'Next period tomorrow':'Next period in '+n+' days')(diff(t,c.next)));
   center=`<small>day</small><b id="rnum" data-n="${cd}">${cd}</b>`;
   below=`<div class="bline"><span class="pchip"><i style="background:linear-gradient(135deg,${ph.g[0]},${ph.g[1]})"></i>${ph.n} phase</span><span>${late}</span></div>`}
  const logged=PERIOD.has(day(t).flow);
@@ -1060,9 +1070,9 @@ function ringHTML(){
 function streak(){let k=today(),n=0;if(!day(k).mf)k=addD(k,-1);while(day(k).mf&&n<999){n++;k=addD(k,-1)}return n}
 function progHTML(d){const a=[d.pain!=null,!!d.flow,!!d.mood],n=a.filter(Boolean).length;return `<span class="prog" id="prog">${a.map(x=>`<i class="${x?'on':''}"></i>`).join('')}<em>${n===3?'All logged. Thank you.':n+' of 3 logged'}</em></span>`}
 const updProg=()=>{const el=$('#prog');if(el)el.outerHTML=progHTML(day(sel))};
-let sel=today();
+let sel=today(),lastT=sel;
 function vToday(){
- const t=today();if(sel>t)sel=t;
+ const t=today();if(lastT!==t){if(sel===lastT)sel=t;lastT=t}if(sel>t)sel=t;
  const h=new Date().getHours(),greet=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
  header(P().name?greet+', '+P().name:greet,fmtL(t),ringHTML());
  const d=day(sel),isT=sel===t;
@@ -1109,7 +1119,7 @@ function quick(d){
  const pain=d.pain,fl=['none','spot','light','medium','heavy'],fll=['None','Spotting','Light','Medium','Heavy'];
  const curF=d.flow==='vheavy'?'heavy':d.flow;
  return `
- <div class="q"><div class="lab">Pain <small id="pw">${pain==null?'Slide to log':PAINW[pain]}</small></div>
+ <div class="q"><div class="lab">Pain <small><span id="pw">${pain==null?'Slide to log':PAINW[pain]}</span> <button class="linkbtn inl" id="pclr" data-act="painclr" ${pain==null?'hidden':''} style="margin-left:6px">Clear</button></small></div>
   <div class="painrow"><span class="painnum" id="pn" style="color:${pain==null?'inherit':painCol(pain)}">${pain??'–'}</span><div style="flex:1"><input type="range" id="painr" min="0" max="10" step="1" value="${pain??0}" class="${pain==null?'unset':''}" aria-label="Pain level 0 to 10"></div></div></div>
  <div class="q"><div class="lab">Bleeding</div><div class="opts">${fl.map((v,i)=>`<button class="opt fl ${curF===v?'on':''}" data-flow="${v}" aria-pressed="${curF===v}">${drop(i)}${fll[i]}</button>`).join('')}</div></div>
  <div class="q"><div class="lab">Mood</div><div class="opts">${MOODS.map((m,i)=>`<button class="opt ${d.mood===i+1?'on':''}" data-scale="mood" data-v="${i+1}" aria-pressed="${d.mood===i+1}">${face(i)}${m}</button>`).join('')}</div></div>`;
@@ -1127,7 +1137,7 @@ function details(d){
   <div class="relief">${rel.map((r,i)=>`<div class="ritem"><input type="text" value="${esc(r.name)}" data-rel="${i}" data-f="name" aria-label="Medicine or method"><input class="t" type="time" value="${esc(r.time||'')}" data-rel="${i}" data-f="time" aria-label="Time"><button class="x" data-delrel="${i}" aria-label="Remove">×</button><input type="text" placeholder="Dose, e.g. 400 mg" value="${esc(r.dose||'')}" data-rel="${i}" data-f="dose" style="grid-column:1/-1" aria-label="Dose"></div>`).join('')}</div>
   ${rel.length?`<div class="field" style="margin-top:12px"><label for="relhelp">Did it help?</label><select id="relhelp"><option value="">Choose</option>${['Not at all','A little','A lot','Completely'].map(q=>`<option ${d.relhelp===q?'selected':''}>${q}</option>`).join('')}</select></div>`:''}`,'rel')}
  ${row('sleep','Sleep and energy',sleepSum,`<div class="grp">Hours slept</div><div class="step"><button class="ib" data-act="sl-" aria-label="Less sleep">−</button><output id="slo">${d.sleep??'–'}</output><button class="ib" data-act="sl+" aria-label="More sleep">+</button>
-  <select id="slq" aria-label="Sleep quality" style="max-width:10em;margin-left:auto"><option value="">Quality</option>${['Poor','Restless','Okay','Good','Great'].map(q=>`<option ${d.sq===q?'selected':''}>${q}</option>`).join('')}</select></div>
+  <select id="slq" aria-label="Sleep quality" style="max-width:10em;margin-left:auto"><option value="">Quality</option>${['Poor','Restless','Okay','Good','Great'].map(q=>`<option ${d.sq===q?'selected':''}>${q}</option>`).join('')}</select></div>${d.sleep!=null?'<button class="linkbtn" data-act="slclr" style="min-height:36px;padding:4px 0">Clear sleep</button>':''}
   <div class="grp">Energy</div><div class="chips">${ENERGY.map((m,i)=>`<button class="chip ${d.energy===i+1?'on':''}" data-scale="energy" data-v="${i+1}">${m}</button>`).join('')}</div>`,'sleep')}
  ${P().hideOv?'':row('ov','Ovulation signs',(()=>{const a=[d.lh?'Test '+LHV.find(x=>x[0]===d.lh)[1].toLowerCase():'',d.cm?CMV.find(x=>x[0]===d.cm)[1]:'',d.bbt?d.bbt+'°':'',...(d.ovs||[])].filter(Boolean);return a.length?`<span class="has">${esc(a.slice(0,3).join(', '))}${a.length>3?' +'+(a.length-3):''}</span>`:'<span>Test, discharge, temperature</span>'})(),
   `<div class="grp">Ovulation test (LH)</div><div class="chips">${LHV.map(([v,l])=>`<button class="chip ${d.lh===v?'on':''}" data-ov="lh" data-v="${v}" aria-pressed="${d.lh===v}">${l}</button>`).join('')}</div>
@@ -1180,7 +1190,7 @@ function vCal(){
   ${calSel?dayPanel(calSel):'<p class="small mut" style="margin-top:12px">Tap a day to see it or mark bleeding.</p>'}
  </section>
  <section class="card"><h2>Your cycle</h2>
-  <p class="small mut" style="margin-top:-6px">${c.pl} day periods on average${c.lens.length?'':' (your usual setting)'}.</p>  </div>
+  <p class="small mut" style="margin-top:-6px">${c.pl} day periods on average${c.lens.length?'':' (your usual setting)'}.</p>
   ${P().hideOv?'':bbtChart()}
   ${cycHist(c)}
   <p class="note">Myfembree often makes periods lighter or stops them, and surgery can shift the next one. Predictions, including ovulation and fertile days, get better after a few logged periods, so treat them as a guess. They aren’t birth control. If a period is missing and pregnancy is possible, take a test.</p>
@@ -1190,7 +1200,7 @@ function dayPanel(k){
  const d=day(k);const syms=[...(d.sym||[]),...(d.fx||[])];
  const ap=S.appts.filter(a=>a.date===k);
  return `<div class="daypanel"><h3>${fmtL(k)}</h3>
- <div class="chips" style="margin:10px 0">${FLOW.map(([v,l])=>`<button class="chip flow ${d.flow===v?'on':''}" data-cflow="${v}" data-k="${k}">${l}</button>`).join('')}</div>
+ ${k<=today()?`<div class="chips" style="margin:10px 0">${FLOW.map(([v,l])=>`<button class="chip flow ${d.flow===v?'on':''}" data-cflow="${v}" data-k="${k}" aria-pressed="${d.flow===v}">${l}</button>`).join('')}</div>`:d.flow?`<div class="chips" style="margin:10px 0"><button class="chip flow on" data-cflow="${d.flow}" data-k="${k}">${FLOW[FLV[d.flow]][1]} · tap to remove</button></div>`:`<p class="small mut" style="margin:8px 0">${cycles().pred.has(k)?'Your period is predicted around this day. ':''}Bleeding can be marked once the day arrives.</p>`}
  <dl class="kv">
   <dt>Pain</dt><dd>${d.pain!=null?d.pain+'/10 · '+PAINW[d.pain]:'Not logged'}</dd>
   <dt>Myfembree</dt><dd>${d.mf?'Taken '+t12(d.mf):'Not logged'}${k<=today()?` · <button class="linkbtn inl" data-dose="${k}">${d.mf?'Change':'Log dose'}</button>`:''}</dd>
@@ -1216,10 +1226,10 @@ function dayPanel(k){
 let rng=30,repM=null;
 function vTrends(){
  const t=today(),ks=[];for(let i=rng-1;i>=0;i--)ks.push(addD(t,-i));
- const logged=ks.filter(k=>S.days[k]&&Object.keys(S.days[k]).length);
+ const logged=ks.filter(k=>hasData(S.days[k]));
  const pains=ks.map(k=>day(k).pain).filter(x=>x!=null);
  const bleed=ks.filter(k=>FLV[day(k).flow]>0).length;
- const mfDays=ks.filter(k=>P().mfStart&&k>=P().mfStart);
+ const mfDays=ks.filter(k=>P().mfStart&&k>=P().mfStart&&(k<t||day(k).mf));
  const adh=mfDays.length?Math.round(mfDays.filter(k=>day(k).mf).length/mfDays.length*100):null;
  const sleep=avg(ks.map(k=>day(k).sleep).filter(x=>x!=null)),mood=avg(ks.map(k=>day(k).mood).filter(Boolean));
  const cnt=f=>{const m={};ks.forEach(k=>(day(k)[f]||[]).forEach(x=>m[x]=(m[x]||0)+1));return Object.entries(m).sort((a,b)=>b[1]-a[1])};
@@ -1293,7 +1303,7 @@ function report(ym){
  L.push(`${P().name||'Patient'}: endometriosis summary for ${MON[m-1]} ${y}`);
  L.push(`Made with Bloom on ${fmt(today(),{month:'long',day:'numeric',year:'numeric'})}. Self-reported log.`);
  L.push('');
- const lg=ks.filter(k=>S.days[k]&&Object.keys(S.days[k]).length);
+ const lg=ks.filter(k=>hasData(S.days[k]));
  L.push(`Days logged: ${lg.length} of ${ks.length}`);
  if(P().surgery)L.push(`Surgery: ${fmt(P().surgery,{month:'long',day:'numeric',year:'numeric'})}`);
  const pk=ks.filter(k=>dd(k).pain!=null),pv=pk.map(k=>dd(k).pain);
@@ -1314,7 +1324,7 @@ function report(ym){
   const os=cnt('ovs');if(os.length)L.push('Mid-cycle signs: '+os.map(([x,c])=>`${x} (${c} d)`).join(', '))}
  const ptk=ks.filter(k=>dd(k).preg);if(ptk.length){L.push('');L.push('PREGNANCY TESTS');L.push(ptk.map(k=>fmt(k,{month:'short',day:'numeric'})+' '+PTV.find(x=>x[0]===dd(k).preg)[1].toLowerCase()).join(', '))}
  L.push('');L.push('MYFEMBREE');
- if(P().mfStart){const md=ks.filter(k=>k>=P().mfStart);const tk=md.filter(k=>dd(k).mf);L.push(`Started ${fmt(P().mfStart,{month:'short',day:'numeric',year:'numeric'})}. Taken ${tk.length} of ${md.length} days this month.`);const miss=md.filter(k=>!dd(k).mf&&k<today());if(miss.length)L.push('Not logged as taken: '+miss.map(k=>fmt(k,{month:'short',day:'numeric'})).join(', '))}else L.push('Start date not set.');
+ if(P().mfStart){const md=ks.filter(k=>k>=P().mfStart&&(k<today()||dd(k).mf));const tk=md.filter(k=>dd(k).mf);L.push(`Started ${fmt(P().mfStart,{month:'short',day:'numeric',year:'numeric'})}. `+(md.length?`Taken ${tk.length} of ${md.length} days this month.`:'No dose days in this month.'));const miss=md.filter(k=>!dd(k).mf&&k<today());if(miss.length)L.push('Not logged as taken: '+miss.map(k=>fmt(k,{month:'short',day:'numeric'})).join(', '))}else L.push('Start date not set.');
  const sec=(t,a)=>{L.push('');L.push(t);L.push(a.length?a.map(([x,c])=>`${x} (${c} d)`).join(', '):'None logged.')};
  sec('SIDE EFFECTS',cnt('fx'));sec('SYMPTOMS',cnt('sym'));sec('POSSIBLE TRIGGERS',cnt('trig'));
  const rm={};ks.forEach(k=>(dd(k).relief||[]).forEach(r=>{const nm=(r.name||'').trim();if(nm)rm[nm]=(rm[nm]||0)+1}));sec('PAIN RELIEF USED',Object.entries(rm).sort((a,b)=>b[1]-a[1]));
@@ -1395,7 +1405,7 @@ const NUDGES=[
  {id:'checkin',t:'How are you feeling?',d:'Just pain, bleeding and mood. Ten seconds.',ic:'heart',when:()=>{const d=day(today());return d.pain==null&&!d.mood}}];
 let nIdx=0;
 function nudgeHTML(){
- const t=today();S.nudges=S.nudges||{};const done=S.nudges[t]||[];
+ const t=today();S.nudges=S.nudges||{};for(const k of Object.keys(S.nudges))if(k!==t)delete S.nudges[k];const done=S.nudges[t]||[];
  const list=NUDGES.filter(n=>(!n.when||n.when())&&!done.includes(n.id));
  const n=list.length?list[nIdx%list.length]:null;
  const ic=k=>k==='cap'?CAP:k==='ovu'?OVI:food(k);
@@ -1560,7 +1570,7 @@ function vCare(){
   <div class="grid2">
    ${[['gyn','Surgeon or gynecologist','text'],['gynPhone','Their phone','tel'],['after','After-hours line','tel'],['pharm','Pharmacy','text'],['pharmPhone','Pharmacy phone','tel'],['support','Support person','text'],['supportPhone','Support person phone','tel']].map(([f,l,t])=>`<div class="field"><label for="c_${f}">${l}</label><input id="c_${f}" type="${t}" data-contact="${f}" value="${esc(C[f])}" placeholder="${t==='tel'?'Phone number':'Name'}"></div>`).join('')}
   </div>
-  ${C.pharmPhone?`<div class="callrow"><a class="call cdoc" href="tel:${esc(tel(C.pharmPhone))}">Call pharmacy</a>${C.supportPhone?`<a class="call cdoc" href="tel:${esc(tel(C.supportPhone))}">Call ${esc(C.support||'support')}</a>`:''}</div>`:''}
+  ${C.pharmPhone||C.supportPhone?`<div class="callrow">${C.pharmPhone?`<a class="call cdoc" href="tel:${esc(tel(C.pharmPhone))}">Call ${esc(C.pharm||'pharmacy')}</a>`:''}${C.supportPhone?`<a class="call cdoc" href="tel:${esc(tel(C.supportPhone))}">Call ${esc(C.support||'support')}</a>`:''}</div>`:''}
  </section>
  </div>
  <p class="note">Bloom is a tracking and reminder tool. It does not replace your doctor’s advice.</p>`;
@@ -1613,10 +1623,10 @@ function vSetup(){
   <div class="field"><label for="s_rem">Daily dose time</label><input type="time" id="s_rem" data-prof="remindAt" value="${esc(p.remindAt)}"></div>
   <div class="field"><label for="s_cl">Usual cycle length (days)</label><input type="number" min="18" max="60" id="s_cl" data-prof="cycleLen" value="${esc(p.cycleLen)}"></div>
   <div class="field"><label for="s_pl">Usual period length (days)</label><input type="number" min="1" max="12" id="s_pl" data-prof="periodLen" value="${esc(p.periodLen)}"></div></div>
-  <p class="small mut">Cycle lengths here are used until she has logged a few periods.</p>
+  <p class="small mut">These are used until you’ve logged a few periods.</p>
   <label class="check" style="margin-top:10px"><input type="checkbox" id="s_ov" ${p.hideOv?'':'checked'}><span>Show ovulation and fertile window estimates</span></label>
  </section>
- <section class="card"><h2>Daily reminder</h2><p>iPhone web apps can’t ring an alarm on their own, so this adds a repeating ${t12(p.remindAt)} event with an alert to her Calendar app. Tap it, then tap Add to Calendar.</p>
+ <section class="card"><h2>Daily reminder</h2><p>iPhone web apps can’t ring an alarm on their own, so this adds a repeating ${t12(p.remindAt)} event with an alert to your Calendar app. Tap it, then tap Add to Calendar.</p>
   <div class="btns"><button class="btn" data-act="ics">Add reminder to Calendar</button></div>
   <p class="note">Changed the time? Delete the old Calendar event, then add a new one.</p></section>
  <section class="card"><h2>Passcode lock</h2><p>Keep Bloom private with a 4-digit passcode. It asks for it when you open the app, or come back after a minute away.</p>
@@ -1670,13 +1680,13 @@ function openIcs(){
  catch(e){toast('Couldn’t open Calendar here. Open the app from the home screen.')}
 }
 function csv(){
- const cols=['date','pain','where','bleeding','mood','energy','sleep_h','sleep_quality','myfembree_time','symptoms','side_effects','triggers','relief','relief_helped','bone','note'];
+ const cols=['date','pain','where','bleeding','mood','energy','sleep_h','sleep_quality','myfembree_time','symptoms','side_effects','triggers','relief','relief_helped','bone','note','lh_test','discharge','waking_temp','ovulation_signs','sex','pregnancy_test','water_glasses','weight_lb'];
  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const rows=Object.keys(S.days).sort().map(k=>{const d=S.days[k];return [k,d.pain,(d.loc||[]).join('; '),d.flow?FLOW[FLV[d.flow]][1]:'',d.mood?MOODS[d.mood-1]:'',d.energy?ENERGY[d.energy-1]:'',d.sleep,d.sq,d.mf,(d.sym||[]).join('; '),(d.fx||[]).join('; '),(d.trig||[]).join('; '),(d.relief||[]).map(r=>[r.name,r.dose,r.time].filter(Boolean).join(' ')).join('; '),d.relhelp,(d.bone||[]).join('; '),d.note].map(q).join(',')});
+ const rows=Object.keys(S.days).sort().map(k=>{const d=S.days[k];return [k,d.pain,(d.loc||[]).join('; '),d.flow?FLOW[FLV[d.flow]][1]:'',d.mood?MOODS[d.mood-1]:'',d.energy?ENERGY[d.energy-1]:'',d.sleep,d.sq,d.mf,(d.sym||[]).join('; '),(d.fx||[]).join('; '),(d.trig||[]).join('; '),(d.relief||[]).map(r=>[r.name,r.dose,r.time].filter(Boolean).join(' ')).join('; '),d.relhelp,(d.bone||[]).join('; '),d.note,d.lh?LHV.find(x=>x[0]===d.lh)?.[1]:'',d.cm?CMV.find(x=>x[0]===d.cm)?.[1]:'',d.bbt,(d.ovs||[]).join('; '),d.sex?SEXV.find(x=>x[0]===d.sex)?.[1]:'',d.preg?PTV.find(x=>x[0]===d.preg)?.[1]:'',d.water,d.wt].map(q).join(',')});
  return [cols.join(','),...rows].join('\n');
 }
 function restore(text){
- try{const o=JSON.parse(text);if(!o||o.v!==1||!o.days)throw 0;S=o;save();toast('Backup restored');route()}catch(e){toast('That isn’t a Bloom backup')}
+ try{const o=JSON.parse(text);if(!o||typeof o!=='object'||o.v!==1||!o.days||typeof o.days!=='object')throw 0;S=norm(o);save();toast('Backup restored');route()}catch(e){toast('That isn’t a Bloom backup')}
 }
 function ask(msg,yes,cb){
  $('#sheetbox').innerHTML=`<h2>${esc(msg)}</h2><div class="btns" style="margin-top:16px"><button class="btn danger" id="sy">${esc(yes)}</button><button class="btn sec2" id="sn">Cancel</button></div>`;
@@ -2012,7 +2022,7 @@ V.addEventListener('click',async e=>{
  if(ds.stage){lstage=ds.stage;document.querySelectorAll('.lstage button').forEach(x=>x.classList.toggle('on',x===b));$('#llist').innerHTML=learnList();return}
  if(ds.dose){doseSheet(ds.dose);return}
  if(ds.ov){const v=day(sel)[ds.ov]===ds.v?undefined:ds.v;setDay(sel,{[ds.ov]:v});refreshDet();refreshOv();if(ds.ov==='lh'&&v==='peak')toast('Ovulation likely in the next day or two');return}
- if(ds.flow){const cf=day(sel).flow==='vheavy'?'heavy':day(sel).flow;const v=cf===ds.flow?undefined:ds.flow;setDay(sel,{flow:v});b.parentNode.querySelectorAll('button').forEach(c=>{c.classList.toggle('on',c===b&&!!v);c.setAttribute('aria-pressed',c===b&&!!v)});$('#hero').innerHTML=ringHTML();updProg();return}
+ if(ds.flow){const cf=day(sel).flow==='vheavy'?'heavy':day(sel).flow;const v=cf===ds.flow?undefined:ds.flow;setDay(sel,{flow:v});b.parentNode.querySelectorAll('button').forEach(c=>{c.classList.toggle('on',c===b&&!!v);c.setAttribute('aria-pressed',c===b&&!!v)});refreshOv();updProg();return}
  if(ds.scale){const v=+ds.v,nv=day(sel)[ds.scale]===v?undefined:v;setDay(sel,{[ds.scale]:nv});b.parentNode.querySelectorAll('button').forEach(c=>c.classList.toggle('on',c===b&&nv!=null));if(ds.scale==='energy')refreshDet();else updProg();return}
  if(ds.addrel){const r=[...(day(sel).relief||[]),{name:ds.addrel,time:sel===today()?nowHM():'',dose:''}];setDay(sel,{relief:r});refreshDet();return}
  if(ds.delrel!=null){const r=[...(day(sel).relief||[])];r.splice(+ds.delrel,1);setDay(sel,{relief:r});refreshDet();return}
@@ -2023,12 +2033,14 @@ V.addEventListener('click',async e=>{
  if(ds.ntab){ntab=ds.ntab;vNotes();return}
  if(ds.ctab){ctab=ds.ctab;vCare();return}
  if(ds.nd){const t=today();S.nudges=S.nudges||{};(S.nudges[t]=S.nudges[t]||[]).push(ds.nd);save();refreshNudge();toast('Nice. Well done.');return}
- if(ds.qdel){S.qs=S.qs.filter(q=>q.id!==ds.qdel);save();vNotes();return}
- if(ds.adel){S.appts=S.appts.filter(a=>a.id!==ds.adel);save();vNotes();return}
+ if(ds.qdel){ask('Delete this question?','Delete',()=>{S.qs=S.qs.filter(q=>q.id!==ds.qdel);save();vNotes()});return}
+ if(ds.adel){ask('Delete this appointment?','Delete',()=>{S.appts=S.appts.filter(a=>a.id!==ds.adel);save();vNotes()});return}
  if(ds.ndel){ask('Delete this note?','Delete',()=>{S.notes=S.notes.filter(n=>n.id!==ds.ndel);save();vNotes()});return}
  switch(ds.act){
   case 'take':{if(day(today()).mf)return;setDose(today(),nowHM());toast('Dose logged');break}
   case 'untake':{setDose(today(),undefined);break}
+  case 'painclr':{setDay(sel,{pain:undefined});lastPain=null;const r=$('#painr');r.value=0;r.classList.add('unset');$('#pn').textContent='–';$('#pn').style.color='inherit';$('#pw').textContent='Slide to log';b.hidden=true;updProg();break}
+  case 'slclr':setDay(sel,{sleep:undefined,sq:undefined});refreshDet();break;
   case 'prev':sel=addD(sel,-1);vToday();break;
   case 'next':if(sel<today()){sel=addD(sel,1);vToday()}break;
   case 'sl-':case 'sl+':{const c=day(sel).sleep??7,v=Math.max(0,Math.min(16,c+(ds.act==='sl+'?.5:-.5)));setDay(sel,{sleep:day(sel).sleep==null?7:v});refreshDet();break}
@@ -2058,14 +2070,14 @@ let lastPain=null;
 V.addEventListener('input',e=>{
  const el=e.target;
  if(el.id==='painr'&&+el.value!==lastPain){lastPain=+el.value;hapt()}
- if(el.id==='painr'){const v=+el.value;el.classList.remove('unset');$('#pn').textContent=v;$('#pn').style.color=painCol(v);$('#pw').textContent=PAINW[v];setDay(sel,{pain:v});updProg();return}
+ if(el.id==='painr'){const v=+el.value;el.classList.remove('unset');$('#pn').textContent=v;$('#pn').style.color=painCol(v);$('#pw').textContent=PAINW[v];const pc=$('#pclr');if(pc)pc.hidden=false;setDay(sel,{pain:v});updProg();return}
  if(el.id==='lq'){lq=el.value;clearTimeout(el._t);el._t=setTimeout(()=>{$('#llist').innerHTML=learnList()},180);return}
- if(el.id==='wt'){clearTimeout(el._t);el._t=setTimeout(()=>{const v=el.value.trim();setDay(sel,{wt:v&&!isNaN(+v)?+v:undefined})},500);return}
- if(el.id==='bbt'){clearTimeout(el._t);el._t=setTimeout(()=>{const v=el.value.trim();setDay(sel,{bbt:v&&!isNaN(+v)?+v:undefined});refreshOv()},500);return}
- if(el.id==='dnote'){clearTimeout(el._t);el._t=setTimeout(()=>setDay(sel,{note:el.value}),400);return}
- if(el.dataset.rel!=null){const r=[...(day(sel).relief||[])];r[+el.dataset.rel]={...r[+el.dataset.rel],[el.dataset.f]:el.value};clearTimeout(el._t);el._t=setTimeout(()=>setDay(sel,{relief:r}),300);return}
- if(el.dataset.qans){const q=S.qs.find(x=>x.id===el.dataset.qans);if(q){q.answer=el.value;clearTimeout(el._t);el._t=setTimeout(save,400)}return}
- if(el.dataset.contact){P().contacts[el.dataset.contact]=el.value;clearTimeout(el._t);el._t=setTimeout(save,400);return}
+ if(el.id==='wt'){const v=el.value.trim();setDay(sel,{wt:v&&!isNaN(+v)&&+v>0?+v:undefined});return}
+ if(el.id==='bbt'){const v=el.value.trim();setDay(sel,{bbt:v&&!isNaN(+v)&&+v>0?+v:undefined});clearTimeout(el._t);el._t=setTimeout(refreshOv,600);return}
+ if(el.id==='dnote'){setDay(sel,{note:el.value});return}
+ if(el.dataset.rel!=null){const r=[...(day(sel).relief||[])];if(r[+el.dataset.rel]){r[+el.dataset.rel]={...r[+el.dataset.rel],[el.dataset.f]:el.value};setDay(sel,{relief:r})}return}
+ if(el.dataset.qans){const q=S.qs.find(x=>x.id===el.dataset.qans);if(q){q.answer=el.value;save()}return}
+ if(el.dataset.contact){P().contacts[el.dataset.contact]=el.value;save();return}
  if(el.id==='nsearch'){nq=el.value;const pos=el.selectionStart;vNotes();const n=$('#nsearch');n.focus();n.setSelectionRange(pos,pos);return}
 });
 V.addEventListener('change',e=>{
@@ -2075,7 +2087,7 @@ V.addEventListener('change',e=>{
  if(el.dataset.rec){S.rec[el.dataset.rec]=el.checked;save();el.closest('.check').classList.toggle('done',el.checked);if(cur==='care'){const y=scrollY;vCare();scrollTo(0,y)}return}
  if(el.dataset.qask){const q=S.qs.find(x=>x.id===el.dataset.qask);if(q){q.asked=el.checked;save();vNotes()}return}
  if(el.id==='s_ov'){P().hideOv=!el.checked;save();toast('Saved');return}
- if(el.dataset.prof){const f=el.dataset.prof;P()[f]=el.type==='number'?(+el.value||P()[f]):el.value;save();toast('Saved');header('Setup','Dates, reminder and backup');return}
+ if(el.dataset.prof){const f=el.dataset.prof;if(el.type==='number'){const lim={cycleLen:[18,60],periodLen:[1,12]}[f]||[1,999],n=Math.round(+el.value);P()[f]=n?Math.max(lim[0],Math.min(lim[1],n)):P()[f];el.value=P()[f]}else P()[f]=el.value;save();toast('Saved');header('Setup','Dates, reminder and backup');return}
  if(el.id==='repm'){repM=el.value;$('#report').textContent=report(repM);return}
  if(el.id==='restore'&&el.files[0]){const f=el.files[0];f.text().then(t=>ask('Replace everything with this backup?','Restore',()=>restore(t)));el.value='';return}
 });
@@ -2089,7 +2101,7 @@ V.addEventListener('submit',e=>{
  if(f.id==='af'){const a={id:uid(),date:$('#ad').value,time:$('#at').value,who:$('#aw').value.trim(),where:$('#al').value.trim(),note:$('#an').value.trim()};if(a.date&&a.who){S.appts.push(a);save();vNotes();toast('Appointment saved')}}
  if(f.id==='nf'){const v=$('#nin').value.trim();if(v){S.notes.push({id:uid(),ts:Date.now(),text:v});save();vNotes();toast('Note saved')}}
 });
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur==='today'&&!document.activeElement.matches('input,textarea'))vToday()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur==='today'&&(lastT!==today()||!document.activeElement.matches('input,textarea,select')))vToday()});
 
 /* ---------- boot ---------- */
 if('serviceWorker' in navigator&&!framed&&location.protocol==='https:'){
