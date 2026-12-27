@@ -776,6 +776,10 @@ input[type=range]::-webkit-slider-thumb{width:28px;height:28px;margin-top:-11px;
 h1{font-size:clamp(30px,8.4vw,40px)}
 :root[data-theme=dark] .top{background:radial-gradient(70% 50% at 88% -6%,rgba(255,214,190,.10),transparent 70%),linear-gradient(172deg,var(--g1) 0%,var(--g2) 52%,var(--g3) 100%)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .top{background:radial-gradient(70% 50% at 88% -6%,rgba(255,214,190,.10),transparent 70%),linear-gradient(172deg,var(--g1) 0%,var(--g2) 52%,var(--g3) 100%)}}
+/* today keeps its bleeding colour (the plain "today" fill used to hide it) */
+.dc.tod.f1{background:var(--blushsoft)}
+.dc.tod.f2{background:color-mix(in srgb,var(--blush) 45%,var(--card))}
+.dc.tod.f3,.dc.tod.f4,.dc.tod.f5{background:linear-gradient(160deg,#f4a3aa,#e06c79);color:#fff}
 </style>
 </head>
 <body>
